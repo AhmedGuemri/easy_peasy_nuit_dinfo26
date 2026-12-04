@@ -84,13 +84,13 @@ export const knowledge = buildSection({
     },
     wallPainting({
       id: 'know_painting_school',
-      name: 'L’École du soir',
+      name: 'Conférence sur le planétaire',
       wall: 'right',
       along: -7,
       size: [1.5, 1.1],
-      palette: ['#2b3a2e', '#e8d8b0', '#c97b63', '#56708a'],
-      label: { title: 'L’École du soir', artist: 'Anonyme', year: '1887' },
-      inspect: 'Des élèves penchés sur leurs cahiers, à la lueur d’une lampe.',
+      image: 'images/paintings/know-planetaire.jpg',
+      label: { title: 'Conférence sur le planétaire', artist: 'Joseph Wright of Derby', year: 'vers 1766' },
+      inspect: 'Une lampe tient lieu de Soleil. Autour d’elle, des enfants comprennent enfin pourquoi il y a des éclipses.',
     }),
   ],
 });

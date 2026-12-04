@@ -273,19 +273,15 @@ export function tutorLaptop(): ShapeDef {
 
 /* ---------- Espace ---------- */
 
-/** First photo of a black hole: a framed print of the glowing ring around its shadow, on a stand. */
+/**
+ * First photo of a black hole: the real 2019 image of M87* (EHT Collaboration, CC BY 4.0, credited in
+ * the README), framed on a stand. The picture is unlit, so it glows like the original.
+ */
 export function blackHolePhoto(): ShapeDef {
-  const glow = (angle: number, r: number, intensity: number): Part =>
-    part({ kind: 'sphere', radius: r, color: '#ffd27a', emissive: '#ffb347', emissiveIntensity: intensity }, [Math.cos(angle) * 0.115, Math.sin(angle) * 0.115, 0.022]);
   const photo = group(
     part({ kind: 'box', size: [0.5, 0.5, 0.03], ...DARK_WOOD }, [0, 0, -0.01]),
     part({ kind: 'box', size: [0.42, 0.42, 0.012], color: '#050404', roughness: 0.9 }, [0, 0, 0.01]),
-    part({ kind: 'torus', radius: 0.115, tube: 0.03, color: '#ffb060', emissive: '#ff7a1a', emissiveIntensity: 1.5 }, [0, 0, 0.018]),
-    part({ kind: 'cylinder', radius: 0.085, height: 0.03, color: '#000000', roughness: 1 }, [0, 0, 0.02], FLAT),
-    glow(3.6, 0.03, 1.8),
-    glow(4.1, 0.034, 2.2),
-    glow(4.6, 0.03, 1.8),
-    glow(5.1, 0.024, 1.4),
+    part({ kind: 'image', src: 'images/exhibits/space-trou-noir-m87.jpg', size: [0.42, 0.42] }, [0, 0, 0.018]),
   );
   return group(
     part({ kind: 'box', size: [0.34, 0.03, 0.18], ...DARK_WOOD }, [0, 0.015, -0.02]),
