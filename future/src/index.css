@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0d0b09;
+  --color-ivory: #efe6d5;
+  --color-brass: #d9a45b;
+  --color-dust: #9a8f7d;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  user-select: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.35s ease-out both;
+}
+
+/* Changing room: black, then the new room appears. */
+@keyframes room-fade {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.room-fade {
+  animation: room-fade 1.7s ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+  .room-fade {
+    animation-duration: 0.4s;
+  }
+}

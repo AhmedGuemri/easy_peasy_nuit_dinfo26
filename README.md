@@ -39,6 +39,28 @@ npm run build      # type check + production build in dist/
 npm run preview    # serve the production build
 ```
 
+## The website (landing page + museum + future portal)
+
+The repo also holds the public website around the game. Each part keeps its own code and can be worked on separately:
+
+```
+landing/
+  index.html          landing page: WebGL ocean, two portals, the 12 inventions in 3D (plain HTML, Three.js from a CDN)
+  404.html
+(repo root)           the museum game (2006 to 2026); it becomes /museum/ on the website
+future/               the Musée du Futur (2026 to 2046), a separate copy of the game with its own package.json; it becomes /future/
+scripts/build-site.mjs
+firebase.json, .firebaserc
+```
+
+```bash
+npm run build:site   # type check and build both games (museum with base /museum/, future with base /future/), then copy landing/ into dist/
+```
+
+`dist/` is what Firebase Hosting serves: `/` is the landing page, `/museum/` the museum game, `/future/` the Musée du Futur. The landing page links to `museum/index.html` and `future/index.html`. `npm run dev` and `npm run build` still work on the museum game alone, exactly as before; for the future game, run them inside `future/`.
+
+Deploy: put the Firebase project ID in `.firebaserc` (or run `firebase use --add`), then `npm run build:site && firebase deploy --only hosting`.
+
 ## Features
 
 | Area | What it does |
