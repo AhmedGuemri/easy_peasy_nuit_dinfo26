@@ -6,7 +6,7 @@
 // (a line GEMINI_API_KEY=...; that file is git-ignored). GUIDE_MOCK=1 answers
 // without calling Gemini, to test the interface.
 import { createServer } from 'node:http';
-import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, createReadStream } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, normalize, extname } from 'node:path';
 
@@ -66,7 +66,25 @@ createServer(async (req, res) => {
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
   else if (!existsSync(file) && existsSync(file + '.html')) file += '.html';
   if (!existsSync(file)) return send(res, 404, readFileSync(join(dist, '404.html')), TYPES['.html']);
-  send(res, 200, readFileSync(file), TYPES[extname(file)] || 'application/octet-stream');
+  const type = TYPES[extname(file)] || 'application/octet-stream';
+  // Byte ranges, like Firebase Hosting: Safari plays a video only if the server answers them.
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  if (range) {
+    const size = statSync(file).size;
+    let start = range[1] === '' ? size - Number(range[2]) : Number(range[1]);
+    let end = range[1] === '' || range[2] === '' ? size - 1 : Math.min(Number(range[2]), size - 1);
+    if (!(start >= 0 && start <= end && start < size)) {
+      res.writeHead(416, { 'Content-Range': `bytes */${size}` });
+      return res.end();
+    }
+    res.writeHead(206, {
+      'Content-Type': type, 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes',
+      'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1,
+    });
+    return createReadStream(file, { start, end }).pipe(res);
+  }
+  res.setHeader('Accept-Ranges', 'bytes');
+  send(res, 200, readFileSync(file), type);
 }).listen(port, host, () => console.log(`Site on http://${host === '0.0.0.0' ? '<this computer’s IP>' : host}:${port}/ (guide: ${mock ? 'mock' : apiKey ? MODEL_NAME() : 'no key'})`));
 
 function MODEL_NAME() {
