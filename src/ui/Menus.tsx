@@ -3,6 +3,22 @@ import { useGame } from '../engine/store';
 import type { ControlMode } from '../engine/types';
 import { Terminal } from './Terminal';
 
+/**
+ * The website's landing page, one level above the game (/museum/ -> /). Hidden when the game
+ * runs on its own at the root (npm run dev:game), where there is no landing page.
+ */
+const SITE_HOME =
+  import.meta.env.BASE_URL === '/' ? null : new URL('..', window.location.origin + import.meta.env.BASE_URL).pathname;
+
+function HomeLink({ className }: { className: string }) {
+  if (!SITE_HOME) return null;
+  return (
+    <a className={className} href={SITE_HOME}>
+      Accueil du site
+    </a>
+  );
+}
+
 const MODES: { id: ControlMode; title: string; lines: string[] }[] = [
   {
     id: 'keyboard',
@@ -76,6 +92,7 @@ export function StartScreen() {
           <button className={hasSave ? secondary : primary} onClick={() => start(true)}>
             Nouvelle partie
           </button>
+          <HomeLink className={secondary} />
         </div>
         <p className="mt-4 text-xs text-dust">
           {hasSave
@@ -149,6 +166,7 @@ export function PauseMenu() {
           <button className={secondary} onClick={toMenu}>
             Menu principal
           </button>
+          <HomeLink className={secondary} />
         </div>
         <p className="mt-4 text-xs text-dust">Progression sauvegardée automatiquement.</p>
       </div>
@@ -171,6 +189,7 @@ export function EndScreen() {
           <button className={secondary} onClick={toMenu}>
             Menu principal
           </button>
+          <HomeLink className={secondary} />
         </div>
       </div>
     </div>

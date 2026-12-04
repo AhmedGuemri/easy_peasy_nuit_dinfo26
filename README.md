@@ -32,12 +32,16 @@ Each one stands on a pedestal with a plaque (the short description). Its narrato
 
 ## Running it
 
+One platform, one front door: every command starts on the landing page, and the game is reached from there.
+
 ```bash
-npm install
-npm run dev        # dev server, http://localhost:5173
-npm run build      # type check + production build in dist/
-npm run preview    # serve the production build
+npm install        # also installs the guide's packages (functions/)
+npm run dev        # development: http://127.0.0.1:5050/ opens on the landing page; the game (/museum/) reloads live
+npm start          # build the whole site, then serve it at http://127.0.0.1:5050/ (as it will be online)
+npm run dev:game   # the game alone, as before (http://localhost:5173, no landing page, no guide)
 ```
+
+The game's start, pause and end menus have an *Accueil du site* button back to the landing page.
 
 ## Run the whole website on another computer
 
@@ -55,14 +59,14 @@ Landing page (with its background films), the game with the Musée du Futur, and
    GEMINI_API_KEY=the-key
    ```
    Without it the site works, but the guide says it is not configured. `GUIDE_MOCK=1` gives canned answers instead.
-4. Build and serve (the first build installs the packages, a few minutes):
+4. Install, then start (the first time takes a few minutes):
    ```bash
-   npm run build:site
-   npm run serve:site
+   npm install
+   npm start
    ```
-5. Open http://127.0.0.1:5050/ (not port 5000, which macOS uses for AirPlay). After pulling new changes, run step 4 again.
+5. The browser opens on http://127.0.0.1:5050/, the landing page (not port 5000, which macOS uses for AirPlay). After pulling new changes, run `npm start` again.
 
-To open it from a phone or another computer on the same Wi-Fi, start the server with `HOST=0.0.0.0 npm run serve:site` (Windows PowerShell: `$env:HOST="0.0.0.0"; npm run serve:site`) and open `http://<this computer's IP>:5050/`. Anyone on that network can then use the guide with your key, so only do this on a network you trust.
+To open it from a phone or another computer on the same Wi-Fi, start with `HOST=0.0.0.0 npm start` (Windows PowerShell: `$env:HOST="0.0.0.0"; npm start`) and open `http://<this computer's IP>:5050/`. Anyone on that network can then use the guide with your key, so only do this on a network you trust.
 
 ## The website (landing page + museum + future portal)
 
@@ -103,11 +107,11 @@ Test locally against the built site, with the same code as the function:
 
 ```bash
 echo "GEMINI_API_KEY=your-key" > functions/.secret.local   # git-ignored
-npm run serve:site                                          # http://127.0.0.1:5050
-GUIDE_MOCK=1 npm run serve:site                             # no key: canned answers, to test the interface
+npm run dev                                                 # http://127.0.0.1:5050
+GUIDE_MOCK=1 npm run dev                                    # no key: canned answers, to test the interface
 ```
 
-Under `npm run dev` (either game alone) there is no `/api`, and the terminal says it is offline.
+`npm run dev` and `npm start` both answer `/api/guide`. Under `npm run dev:game` (the game alone) there is no `/api`, and the terminal says it is offline.
 
 ## Features
 
