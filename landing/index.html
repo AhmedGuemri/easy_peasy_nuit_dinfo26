@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Forgotten Museum</title>
-<meta name="description" content="Twenty years of human miracles, 2006 to 2026. Explore the collection in 3D, enter the museum, and step through to the future.">
+<title>Le Musée Oublié</title>
+<meta name="description" content="Vingt ans de miracles humains, de 2006 à 2026. Explorez la collection en 3D, entrez dans le musée, puis franchissez la porte du futur.">
 <meta name="theme-color" content="#5fb4e6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#02050f" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,12 +58,12 @@ button{font:inherit;color:inherit}
 </style>
 <header class="bar" id="bar">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="The Forgotten Museum, home">
+    <a class="brand" href="#top" aria-label="Le Musée Oublié, accueil">
       <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="var(--blue)"/><path d="M6 12 14 7l8 5M8 12v8m4-8v8m4-8v8m4-8v8M6 21h16" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      The Forgotten Museum
+      Le Musée Oublié
     </a>
-    <nav aria-label="Sections"><a href="#portals">Portals</a><a href="#collection">Collection</a><a href="#about">About</a></nav>
-    <a class="btn fill" href="museum/index.html">Enter</a>
+    <nav aria-label="Sections"><a href="#portals">Portails</a><a href="#collection">Collection</a><a href="#about">À propos</a></nav>
+    <a class="btn fill" href="museum/index.html">Entrer</a>
   </div>
 </header>
 
@@ -85,21 +85,20 @@ button{font:inherit;color:inherit}
 .p2{--a:#7d7aff;--b:#40c8e0;--c:#bf5af2;--core:#20124a}
 .portal h2{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
 .portal p{margin:6px 0 14px;font-size:15px;color:var(--label2)}
-.badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:980px;font-size:12px;font-weight:600;vertical-align:3px;background:color-mix(in srgb,var(--indigo) 18%,transparent);color:var(--indigo)}
 @media(max-width:420px){.portal{grid-template-columns:minmax(0,1fr)}.ring{width:96px;height:96px}}
 </style>
 <main id="top">
 <section class="hero wrap" id="portals" aria-labelledby="h1">
-  <h1 id="h1">Twenty years of human miracles.</h1>
-  <p class="lead">A museum asleep since 2006, now waking up. Explore the inventions that changed our lives, walk through the museum, then step into what comes next.</p>
+  <h1 id="h1">Vingt ans de miracles humains.</h1>
+  <p class="lead">Un musée endormi depuis 2006 se réveille. Explorez les inventions qui ont changé nos vies, parcourez le musée, puis entrez dans ce qui vient ensuite.</p>
   <div class="portals">
     <a class="portal p1" href="museum/index.html">
       <div class="ring" aria-hidden="true"><span>2006<br>2026</span></div>
-      <div><h2>The Museum</h2><p>Walk the halls in first person. Learn each invention, then use it to wake a room back up.</p><span class="btn fill">Enter the museum</span></div>
+      <div><h2>Le Musée</h2><p>Parcourez les salles à la première personne. Découvrez chaque invention, puis servez-vous-en pour réveiller une salle.</p><span class="btn fill">Entrer dans le musée</span></div>
     </a>
     <a class="portal p2" href="future/index.html">
       <div class="ring" aria-hidden="true"><span>2026<br>2046</span></div>
-      <div><h2>The Future <span class="badge">Coming soon</span></h2><p>The next twenty years have not been invented yet. This portal opens when they are.</p><span class="btn tint">Look through the portal</span></div>
+      <div><h2>Le Musée du Futur</h2><p>Les vingt prochaines années ne sont pas encore inventées. Ici, on les imagine : des moustiques qui vaccinent, un bracelet qui montre la douleur, le sport en pilule.</p><span class="btn tint">Franchir le portail</span></div>
     </a>
   </div>
 </section>
@@ -137,11 +136,11 @@ button{font:inherit;color:inherit}
 </style>
 <section class="wrap sheet" id="collection" aria-labelledby="ch">
   <div class="head">
-    <div><h2 id="ch">The collection</h2><p>Phase 1: twelve inventions from 2006 to 2026. Drag an exhibit to turn it, and play its voice-over.</p></div>
-    <div class="seg" role="group" aria-label="Filter by hall" id="seg"></div>
+    <div><h2 id="ch">La collection</h2><p>Phase 1 : douze inventions de 2006 à 2026. Faites glisser une pièce pour la tourner, et écoutez sa voix off.</p></div>
+    <div class="seg" role="group" aria-label="Filtrer par aile" id="seg"></div>
   </div>
   <div class="viewer">
-    <div class="stage" id="stage" role="img" aria-label=""><canvas id="sc"></canvas><span class="count" id="count"></span><span class="tip">Drag to turn</span></div>
+    <div class="stage" id="stage" role="img" aria-label=""><canvas id="sc"></canvas><span class="count" id="count"></span><span class="tip">Glisser pour tourner</span></div>
     <div class="info" aria-live="polite">
       <div class="meta"><span class="chip" id="chip"></span><span class="year" id="year"></span></div>
       <h3 id="name"></h3>
@@ -149,10 +148,10 @@ button{font:inherit;color:inherit}
       <blockquote class="vo" id="vo"></blockquote>
       <p class="dir" id="dir"></p>
       <div class="ctl">
-        <button class="btn fill" id="play" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg><span>Play voice-over</span></button>
+        <button class="btn fill" id="play" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg><span>Écouter la voix off</span></button>
         <span class="sp"></span>
-        <button class="btn gray round" id="prev" type="button" aria-label="Previous invention"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="btn gray round" id="next" type="button" aria-label="Next invention"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn gray round" id="prev" type="button" aria-label="Invention précédente"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn gray round" id="next" type="button" aria-label="Invention suivante"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
   </div>
@@ -186,19 +185,19 @@ footer span{display:inline-block;padding:6px 14px;border-radius:980px;background
 <section class="wrap sheet" id="about" aria-labelledby="ah">
   <div class="about">
     <div>
-      <h2 id="ah">A museum that catches up with the future.</h2>
-      <p>Your grandmother closed her museum in 2006. Every invention you bring back comes from the twenty years that followed, and every one began with someone who refused to accept a painful problem.</p>
-      <p>Made for La Nuit de l'Info 2026, the 20th edition.</p>
+      <h2 id="ah">Un musée qui rattrape le futur.</h2>
+      <p>Votre grand-mère a fermé son musée en 2006. Chaque invention que vous ramenez vient des vingt années qui ont suivi, et chacune est née de quelqu’un qui refusait d’accepter un problème douloureux.</p>
+      <p>Réalisé pour La Nuit de l’Info 2026, la 20<sup>e</sup> édition.</p>
     </div>
     <ol class="steps">
-      <li><i>1</i><div><b>Explore the collection</b><span>Twelve inventions in four halls, each with its story.</span></div></li>
-      <li><i>2</i><div><b>Enter the museum</b><span>Learn an invention, then use it to bring a room back to life.</span></div></li>
-      <li><i>3</i><div><b>Step into the future</b><span>The 2026 to 2046 portal opens next.</span></div></li>
+      <li><i>1</i><div><b>Explorer la collection</b><span>Douze inventions dans quatre ailes, chacune avec son histoire.</span></div></li>
+      <li><i>2</i><div><b>Entrer dans le musée</b><span>Découvrez une invention, puis servez-vous-en pour rendre vie à une salle.</span></div></li>
+      <li><i>3</i><div><b>Franchir la porte du futur</b><span>Au fond de l’aile Médecine, une porte lumineuse mène au Musée du Futur, de 2026 à 2046.</span></div></li>
     </ol>
   </div>
 </section>
 </main>
-<footer><span>The Forgotten Museum · La Nuit de l'Info 2026</span></footer>
+<footer><span>Le Musée Oublié · La Nuit de l’Info 2026</span></footer>
 
 <style>
 /* Museum guide: Gemini Flash through /api/guide (functions/). */
@@ -222,8 +221,8 @@ footer span{display:inline-block;padding:6px 14px;border-radius:980px;background
 .guide-form input::placeholder{color:var(--label2)}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
-<button class="btn fill guide-fab" id="guide-open" type="button" aria-expanded="false" aria-controls="guide" lang="fr"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H9l-4 3v-3H4A1.5 1.5 0 0 1 2.5 13V6A1.5 1.5 0 0 1 4 4.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Demander au musée</button>
-<section class="guide" id="guide" role="dialog" aria-labelledby="guide-title" lang="fr" hidden>
+<button class="btn fill guide-fab" id="guide-open" type="button" aria-expanded="false" aria-controls="guide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H9l-4 3v-3H4A1.5 1.5 0 0 1 2.5 13V6A1.5 1.5 0 0 1 4 4.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Demander au musée</button>
+<section class="guide" id="guide" role="dialog" aria-labelledby="guide-title" hidden>
   <div class="guide-head">
     <div><h2 id="guide-title">Demander au musée</h2><p>Le guide des musées d’hier et de demain, propulsé par Gemini.</p></div>
     <button class="btn gray round" id="guide-close" type="button" aria-label="Fermer le guide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -247,49 +246,50 @@ const $=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isDark=()=>{const a=document.documentElement.dataset.theme;return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 
-/* ---------- DATA (from Inventions_VO_Script.pdf) ---------- */
-const HALLS={Medical:{c:'--pink',icon:'<path d="M8 3h4v5h5v4h-5v5H8v-5H3V8h5z" fill="currentColor"/>'},
- Technology:{c:'--blue',icon:'<rect x="5.5" y="2" width="9" height="16" rx="2.2" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="10" cy="15" r="1" fill="currentColor"/>'},
- Education:{c:'--orange',icon:'<path d="M2.5 4.5c2.6-.8 5.1-.6 7.5 1 2.4-1.6 4.9-1.8 7.5-1v11c-2.6-.8-5.1-.6-7.5 1-2.4-1.6-4.9-1.8-7.5-1zM10 5.5v11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/>'},
- Space:{c:'--indigo',icon:'<path d="M10 2c.6 4.2 2.8 6.4 8 8-5.2 1.6-7.4 3.8-8 8-.6-4.2-2.8-6.4-8-8 5.2-1.6 7.4-3.8 8-8z" fill="currentColor"/>'}};
-const DIR={Emotional:'Voice direction: start slow and low, pause after the problem, then lift on the solution.',Inspiring:'Voice direction: warm and upbeat.',Awe:'Voice direction: hushed and wondering, with a long pause before the last line.'};
+/* ---------- DATA (from Inventions_VO_Script.pdf; French texts as in the game: plaques in
+   src/content/rooms/museum/, voice-overs = the vo_* lines of src/content/narration.ts) ---------- */
+const HALLS={'Médecine':{c:'--pink',icon:'<path d="M8 3h4v5h5v4h-5v5H8v-5H3V8h5z" fill="currentColor"/>'},
+ 'Communication':{c:'--blue',icon:'<rect x="5.5" y="2" width="9" height="16" rx="2.2" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="10" cy="15" r="1" fill="currentColor"/>'},
+ 'Savoir & éducation':{c:'--orange',icon:'<path d="M2.5 4.5c2.6-.8 5.1-.6 7.5 1 2.4-1.6 4.9-1.8 7.5-1v11c-2.6-.8-5.1-.6-7.5 1-2.4-1.6-4.9-1.8-7.5-1zM10 5.5v11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/>'},
+ 'Espace':{c:'--indigo',icon:'<path d="M10 2c.6 4.2 2.8 6.4 8 8-5.2 1.6-7.4 3.8-8 8-.6-4.2-2.8-6.4-8-8 5.2-1.6 7.4-3.8 8-8z" fill="currentColor"/>'}};
+const DIR={'Émotion':'Direction de voix : commencer lentement et bas, marquer une pause après le problème, puis remonter sur la solution.','Inspiration':'Direction de voix : chaleureuse et enjouée.','Émerveillement':'Direction de voix : à voix basse, émerveillée, avec un long silence avant la dernière phrase.'};
 const ITEMS=[
-{id:'mrna',hall:'Medical',name:'mRNA vaccines',year:'2020',tone:'Emotional',model:'vial',alt:'A glass vaccine vial with glowing pink liquid, circled by a strand of messenger RNA.',
- desc:'Vaccines that give your cells instructions to make a harmless piece of a virus, so your immune system learns to fight it. Used against COVID-19 in 2020, developed in under a year.',
- vo:'The world went silent. Hospitals overflowed. Families said goodbye through glass. Then, after decades of quiet work that almost no one believed in, a message was written for our cells. In less than a year, hope arrived in a tiny vial.'},
-{id:'hpv',hall:'Medical',name:'HPV vaccine',year:'2006',tone:'Emotional',model:'shield',alt:'A rose-coloured shield with virus particles circling it, unable to get through.',
- desc:'A vaccine (2006) that protects against the virus behind most cervical cancers, which kills about 350,000 women every year.',
- vo:"For generations, mothers, sisters and daughters were taken by a cancer we couldn't stop. Today, one simple shot given to a child can stop it before it ever begins. A whole generation may grow up never knowing its name."},
-{id:'eye',hall:'Medical',name:'Gene therapy for inherited blindness',year:'2017',tone:'Emotional',model:'eye',alt:'An eye with a strand of DNA reaching it and beams of light coming out of the pupil.',
- desc:'A one-time treatment (approved 2017) that delivers a healthy copy of a faulty gene to the eye, restoring sight to people born with a rare genetic blindness.',
- vo:"Some children grew up watching the world slowly fade into darkness. Doctors could only say: there's nothing we can do. Until now. One treatment, one healthy gene, and for the first time they could see the stars, and their mother's face."},
-{id:'video',hall:'Technology',name:'Video calling on phones',year:'2010',tone:'Emotional',model:'call',alt:'A phone showing a live video call between a grandmother and a child blowing out birthday candles.',
- desc:'Seeing and talking to someone face-to-face in real time from your pocket, anywhere in the world. Became mainstream around 2010.',
- vo:'Distance used to mean waiting for letters, missing first steps, forgetting the sound of a voice. Now a grandmother oceans away can watch her grandchild blow out the candles, live. Miles still exist, but they no longer mean goodbye.'},
-{id:'msg',hall:'Technology',name:'Free internet messaging',year:'2009',tone:'Inspiring',model:'bubbles',alt:'Three chat bubbles orbiting each other: a text, a photo and a voice note.',
- desc:'Apps that let you send texts, photos and voice notes over the internet for free, with no expensive SMS or international fees.',
- vo:"A message used to cost money, and for many families far from home, money they didn't have. Then words became free. Today billions of people stay connected, one message at a time, wherever they are."},
-{id:'caption',hall:'Technology',name:'Live Caption',year:'2019',tone:'Emotional',model:'caption',alt:'A phone turning sound waves into lines of caption text as they are spoken.',
- desc:'Technology that turns speech into on-screen text instantly, for videos, calls and conversations. A lifeline for deaf and hard-of-hearing people.',
- vo:"Imagine sitting in a room full of laughter and not knowing the joke. For millions of deaf people, that was every day. Now every word appears the moment it's spoken. No one has to be left out of the conversation again."},
-{id:'ereader',hall:'Education',name:'E-readers',year:'2007',tone:'Inspiring',model:'reader',alt:'A stack of books shrinking and flying into a thin e-reader.',
- desc:'Lightweight devices (popularized in 2007) that hold thousands of books, with adjustable text size and screens that are easy on the eyes.',
- vo:'A whole library, lighter than a single book. Any story, any language, any time, with text as large as your eyes need. Reading no longer depends on where you live.'},
-{id:'lang',hall:'Education',name:'Language learning apps',year:'2012',tone:'Inspiring',model:'globe',alt:'A globe circled by speech bubbles saying hello in six languages.',
- desc:'Free, game-like apps that teach new languages in a few minutes a day, from any phone.',
- vo:'Learning a language used to mean expensive classes and years of study. Now it fits in your pocket. Five minutes a day, and the world gets a little smaller.'},
-{id:'tutor',hall:'Education',name:'AI tutors',year:'2022',tone:'Inspiring',model:'tutor',alt:'A glowing orb with orbiting rings hovering above an open book.',
- desc:"AI assistants that explain lessons, answer questions and adapt to each student's pace, available 24/7.",
- vo:"Not every child can afford a private tutor. Not every question can wait for tomorrow. Now every student has a patient guide that never gets tired of asking: 'Want me to explain it another way?'"},
-{id:'bh',hall:'Space',name:'First photo of a black hole',year:'2019',tone:'Awe',model:'blackhole',alt:'A black hole: a dark centre inside a glowing orange ring of light.',
- desc:'In 2019, a network of telescopes around the world acting as one Earth-sized telescope captured the first image of a black hole, 55 million light-years away.',
- vo:'For a century, black holes were just equations, invisible and unseeable. Then Earth became a telescope. And for the first time, humanity looked into the dark and saw it looking back.'},
-{id:'rocket',hall:'Space',name:'Reusable rockets',year:'2015',tone:'Awe',model:'rocket',alt:'A rocket booster descending on its flame and landing upright on a pad.',
- desc:'Rockets that land themselves after launch so they can fly again, which dramatically cuts the cost of going to space. First achieved in 2015.',
- vo:'For sixty years, every rocket we built was thrown away after one flight. Then one came back. It landed upright, ready to fly again, and the door to space was finally left open.'},
-{id:'jwst',hall:'Space',name:'James Webb Space Telescope',year:'2021',tone:'Awe',model:'jwst',alt:'The Webb telescope: eighteen golden hexagonal mirrors above a layered silver sunshield.',
- desc:'The most powerful space telescope ever built, launched in 2021. It sees in infrared, looking back more than 13 billion years at the first galaxies.',
- vo:'Thirty years of dreaming. A golden mirror unfolding a million miles from home. And now we see light that left the first galaxies before Earth even existed. We are looking at the dawn of time.'}];
+{id:'mrna',hall:"Médecine",name:"Vaccins à ARN messager",year:'2020',tone:"Émotion",model:'vial',alt:"Un flacon de vaccin en verre au liquide rose lumineux, entouré d’un brin d’ARN messager.",
+ desc:"Des vaccins qui donnent à nos cellules les instructions pour fabriquer un fragment inoffensif d’un virus, afin que notre système immunitaire apprenne à le combattre. Utilisés contre la COVID-19 en 2020, ils ont été mis au point en moins d’un an.",
+ vo:"Le monde s’est tu. Les hôpitaux débordaient. Des familles se disaient adieu à travers une vitre. Puis, après des décennies d’un travail discret auquel presque personne ne croyait, un message fut écrit pour nos cellules. En moins d’un an, l’espoir est arrivé dans un minuscule flacon."},
+{id:'hpv',hall:"Médecine",name:"Vaccin contre le HPV",year:'2006',tone:"Émotion",model:'shield',alt:"Un bouclier rose autour duquel tournent des particules de virus, incapables de passer.",
+ desc:"Un vaccin, mis au point en 2006, qui protège contre le virus responsable de la plupart des cancers du col de l’utérus, un cancer qui tue environ 350 000 femmes chaque année.",
+ vo:"Pendant des générations, des mères, des sœurs et des filles ont été emportées par un cancer que nous ne savions pas arrêter. Aujourd’hui, une simple injection faite à un enfant peut l’arrêter avant même qu’il ne commence. Toute une génération pourrait grandir sans jamais connaître son nom."},
+{id:'eye',hall:"Médecine",name:"Thérapie génique",year:'2017',tone:"Émotion",model:'eye',alt:"Un œil vers lequel s’avance un brin d’ADN, et des rayons de lumière qui sortent de la pupille.",
+ desc:"Un traitement en une seule fois, approuvé en 2017, qui apporte à l’œil une copie saine d’un gène défectueux. Il rend la vue à des personnes nées avec une forme rare de cécité génétique.",
+ vo:"Certains enfants grandissaient en regardant le monde s’effacer peu à peu dans l’obscurité. Les médecins ne pouvaient que dire : il n’y a rien à faire. Jusqu’à aujourd’hui. Un traitement, un gène sain, et pour la première fois, ils ont pu voir les étoiles, et le visage de leur mère."},
+{id:'video',hall:"Communication",name:"Appel vidéo",year:'2010',tone:"Émotion",model:'call',alt:"Un téléphone affichant un appel vidéo en direct entre une grand-mère et un enfant qui souffle ses bougies d’anniversaire.",
+ desc:"Voir et parler à quelqu’un face à face, en temps réel, depuis sa poche, n’importe où dans le monde. L’appel vidéo sur téléphone s’est généralisé vers 2010.",
+ vo:"La distance, c’était attendre des lettres, manquer les premiers pas, oublier le son d’une voix. Aujourd’hui, une grand-mère, à des océans de là, peut regarder son petit-enfant souffler ses bougies, en direct. Les kilomètres existent toujours, mais ils ne veulent plus dire adieu."},
+{id:'msg',hall:"Communication",name:"Messagerie gratuite",year:'2009',tone:"Inspiration",model:'bubbles',alt:"Trois bulles de discussion qui tournent l’une autour de l’autre : un texte, une photo et un message vocal.",
+ desc:"Des applications qui permettent d’envoyer gratuitement des textes, des photos et des messages vocaux par Internet, sans payer de SMS coûteux ni de frais internationaux.",
+ vo:"Un message coûtait de l’argent. Et pour beaucoup de familles loin de chez elles, c’était de l’argent qu’elles n’avaient pas. Puis les mots sont devenus gratuits. Aujourd’hui, des milliards de personnes restent en contact, un message à la fois, où qu’elles soient."},
+{id:'caption',hall:"Communication",name:"Sous-titrage en direct",year:'2019',tone:"Émotion",model:'caption',alt:"Un téléphone qui transforme des ondes sonores en lignes de sous-titres, au fil des paroles.",
+ desc:"Une technologie qui transforme instantanément la parole en texte à l’écran, pour les vidéos, les appels et les conversations. Une aide précieuse pour les personnes sourdes et malentendantes.",
+ vo:"Imaginez une pièce pleine de rires, sans comprendre la blague. Pour des millions de personnes sourdes, c’était le quotidien. Aujourd’hui, chaque mot apparaît à l’instant où il est prononcé. Plus personne n’a à rester en dehors de la conversation."},
+{id:'ereader',hall:"Savoir & éducation",name:"Liseuse",year:'2007',tone:"Inspiration",model:'reader',alt:"Une pile de livres qui rétrécissent et s’envolent dans une liseuse très fine.",
+ desc:"Un appareil léger qui contient des milliers de livres, avec une taille de texte réglable et un écran qui ménage les yeux.",
+ vo:"Toute une bibliothèque, plus légère qu’un seul livre. N’importe quelle histoire, dans n’importe quelle langue, à n’importe quelle heure, avec un texte aussi grand que vos yeux en ont besoin. Lire ne dépend plus de l’endroit où l’on vit."},
+{id:'lang',hall:"Savoir & éducation",name:"Apprendre les langues",year:'2012',tone:"Inspiration",model:'globe',alt:"Un globe entouré de bulles qui disent bonjour en six langues.",
+ desc:"Des applications gratuites, conçues comme des jeux, qui enseignent une nouvelle langue en quelques minutes par jour, depuis n’importe quel téléphone.",
+ vo:"Apprendre une langue, c’était des cours coûteux et des années d’étude. Aujourd’hui, ça tient dans la poche. Cinq minutes par jour, et le monde devient un peu plus petit."},
+{id:'tutor',hall:"Savoir & éducation",name:"Tuteurs IA",year:'2022',tone:"Inspiration",model:'tutor',alt:"Une sphère lumineuse entourée d’anneaux, qui flotte au-dessus d’un livre ouvert.",
+ desc:"Des assistants d’intelligence artificielle qui expliquent les leçons, répondent aux questions et s’adaptent au rythme de chaque élève, 24 heures sur 24.",
+ vo:"Tous les enfants ne peuvent pas se payer un professeur particulier. Toutes les questions ne peuvent pas attendre demain. Aujourd’hui, chaque élève a un guide patient, qui ne se lasse jamais de demander : « Tu veux que je t’explique autrement ? »"},
+{id:'bh',hall:"Espace",name:"Première image d’un trou noir",year:'2019',tone:"Émerveillement",model:'blackhole',alt:"Un trou noir : un centre sombre au milieu d’un anneau de lumière orange.",
+ desc:"En 2019, un réseau de télescopes répartis sur toute la planète, travaillant ensemble comme un seul télescope de la taille de la Terre, a capturé la première image d’un trou noir, situé à 55 millions d’années-lumière.",
+ vo:"Pendant un siècle, les trous noirs n’étaient que des équations, invisibles, impossibles à voir. Puis la Terre est devenue un télescope. Et pour la première fois, l’humanité a regardé dans le noir… et l’a vu la regarder en retour."},
+{id:'rocket',hall:"Espace",name:"Fusées réutilisables",year:'2015',tone:"Émerveillement",model:'rocket',alt:"Le premier étage d’une fusée qui descend sur sa flamme et se pose debout sur une plateforme.",
+ desc:"Des fusées qui se posent d’elles-mêmes après le lancement pour pouvoir voler à nouveau, ce qui réduit considérablement le coût de l’accès à l’espace. Réussi pour la première fois en 2015.",
+ vo:"Pendant soixante ans, chaque fusée construite était jetée après un seul vol. Puis l’une d’elles est revenue. Elle s’est posée debout, prête à repartir, et la porte de l’espace est enfin restée ouverte."},
+{id:'jwst',hall:"Espace",name:"Télescope James Webb",year:'2021',tone:"Émerveillement",model:'jwst',alt:"Le télescope Webb : dix-huit miroirs hexagonaux dorés au-dessus d’un pare-soleil argenté à plusieurs couches.",
+ desc:"Le télescope spatial le plus puissant jamais construit, lancé en 2021. Il observe dans l’infrarouge et remonte plus de 13 milliards d’années en arrière, jusqu’aux premières galaxies.",
+ vo:"Trente ans de rêve. Un miroir doré qui se déploie à un million et demi de kilomètres de chez nous. Et aujourd’hui, nous voyons une lumière partie des premières galaxies avant même que la Terre n’existe. Nous regardons l’aube du temps."}];
 
 /* ---------- OCEAN BACKGROUND ---------- */
 const sea=$('#sea');const R0=new THREE.WebGLRenderer({canvas:sea,antialias:false,powerPreference:'low-power'});R0.setPixelRatio(1);
@@ -349,7 +349,7 @@ const MODELS={
 vial(){const g=new THREE.Group();
  add(g,new THREE.CylinderGeometry(.55,.55,1.75,48,1,true),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.25,roughness:.05,side:THREE.DoubleSide}));
  add(g,new THREE.CylinderGeometry(.5,.5,1.15,48),glow(0xff4f84,.55),0,-.27,0);
- add(g,new THREE.CylinderGeometry(.552,.552,.42,48,1,true),new THREE.MeshStandardMaterial({map:ctex(512,128,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#1c1c1e';c.font='700 54px -apple-system,Inter,sans-serif';c.fillText('mRNA',40,80);c.fillText('mRNA',296,80);c.fillStyle='#ff2d55';c.fillRect(40,98,150,8);c.fillRect(296,98,150,8)}),roughness:.6}),0,.35,0);
+ add(g,new THREE.CylinderGeometry(.552,.552,.42,48,1,true),new THREE.MeshStandardMaterial({map:ctex(512,128,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#1c1c1e';c.font='700 54px -apple-system,Inter,sans-serif';c.fillText('ARNm',40,80);c.fillText('ARNm',296,80);c.fillStyle='#ff2d55';c.fillRect(40,98,150,8);c.fillRect(296,98,150,8)}),roughness:.6}),0,.35,0);
  add(g,new THREE.CylinderGeometry(.3,.33,.25,32),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.3}),0,1,0);
  add(g,new THREE.CylinderGeometry(.42,.42,.36,40),std(0x8e9bb0,{metalness:.9,roughness:.25}),0,1.28,0);add(g,new THREE.CylinderGeometry(.28,.28,.06,32),std(0x0a84ff,{metalness:.4}),0,1.49,0);
  const pts=[];for(let i=0;i<=200;i++){const k=i/200,a=k*Math.PI*5;pts.push(new THREE.Vector3(Math.cos(a)*1.15,-1+k*2.2+Math.sin(a*3)*.06,Math.sin(a)*1.15))}
@@ -375,30 +375,30 @@ call(){const g=new THREE.Group();const tex=ctex(256,512,(c,w,h)=>{c.fillStyle='#
   c.fillStyle='#8a6a5a';c.beginPath();c.arc(128,170,70,Math.PI,0);c.fill();c.fillStyle='#e8b896';c.beginPath();c.arc(128,140,46,0,7);c.fill();c.fillStyle='#d9d9d9';c.beginPath();c.arc(128,104,40,Math.PI,0);c.fill();
   c.fillStyle='#ffd27a';c.beginPath();c.arc(128,420,64,Math.PI,0);c.fill();c.fillStyle='#f0c09a';c.beginPath();c.arc(128,380,38,0,7);c.fill();
   c.fillStyle='#fff';rr(c,60,440,136,50,10);c.fill();c.fillStyle='#ff375f';for(let i=0;i<4;i++){c.fillRect(80+i*30,418,6,24);c.fillStyle='#ffcc00';c.beginPath();c.arc(83+i*30,412,6,0,7);c.fill();c.fillStyle='#ff375f'}
-  c.fillStyle='#ff3b30';c.beginPath();c.arc(30,28,8,0,7);c.fill();c.fillStyle='#fff';c.font='600 20px -apple-system,Inter,sans-serif';c.fillText('LIVE',44,35);c.fillStyle='rgba(0,0,0,.25)';c.fillRect(0,h/2-2,w,4)});
+  c.fillStyle='#ff3b30';c.beginPath();c.arc(30,28,8,0,7);c.fill();c.fillStyle='#fff';c.font='600 20px -apple-system,Inter,sans-serif';c.fillText('EN DIRECT',44,35);c.fillStyle='rgba(0,0,0,.25)';c.fillRect(0,h/2-2,w,4)});
  phoneBody(g,tex);const hs=new THREE.Shape();hs.moveTo(0,-.3);hs.bezierCurveTo(-.5,.05,-.3,.45,0,.22);hs.bezierCurveTo(.3,.45,.5,.05,0,-.3);
  const hg=new THREE.ExtrudeGeometry(hs,{depth:.12,bevelEnabled:true,bevelSize:.03,bevelThickness:.03});hg.center();const heart=add(g,hg,std(0xff375f,{metalness:.3,roughness:.25}),1.05,.9,.3);
  return{g,tick:t=>{heart.position.y=.9+Math.sin(t*1.6)*.15;heart.rotation.y=Math.sin(t)*.6;g.rotation.z=Math.sin(t*.5)*.04}}},
-bubbles(){const g=new THREE.Group(),bs=[];[['Miss you already','#34c759','#fff'],['[photo] Landed safe','#0a84ff','#fff'],['Voice note  0:12','#f2f2f7','#1c1c1e']].forEach(([t,bg,fg],i)=>{const b=new THREE.Group();
+bubbles(){const g=new THREE.Group(),bs=[];[['Tu me manques','#34c759','#fff'],['[photo] Bien arrivée','#0a84ff','#fff'],['Message vocal  0:12','#f2f2f7','#1c1c1e']].forEach(([t,bg,fg],i)=>{const b=new THREE.Group();
   add(b,new RoundedBoxGeometry(1.7,.62,.16,4,.14),std(new THREE.Color(bg),{roughness:.3}));add(b,new THREE.PlaneGeometry(1.6,.5),new THREE.MeshBasicMaterial({map:ctex(512,160,(c,w,h)=>{c.fillStyle=fg;c.font='600 54px -apple-system,Inter,sans-serif';c.textBaseline='middle';
    if(i===2){c.beginPath();c.moveTo(40,50);c.lineTo(80,80);c.lineTo(40,110);c.fill();for(let k=0;k<18;k++){const hh=10+Math.abs(Math.sin(k*1.7))*50;c.fillRect(110+k*14,80-hh/2,7,hh)}c.fillText('0:12',380,82)}else c.fillText(t.replace('[photo] ',''),30,82)}),transparent:true,toneMapped:false}),0,0,.085);
   g.add(b);bs.push(b)});return{g,tick:t=>bs.forEach((b,i)=>{const a=t*.45+i*2.094;b.position.set(Math.cos(a)*1.05,(i-1)*.75+Math.sin(t+i)*.08,Math.sin(a)*.9);b.lookAt(C1.position.x,b.position.y,C1.position.z+20)})}},
 caption(){const g=new THREE.Group(),cv=document.createElement('canvas');cv.width=256;cv.height=512;const c=cv.getContext('2d'),tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
- const lines=['Imagine sitting in a','room full of laughter','and not knowing the','joke. Now every word','appears the moment','it is spoken.'];
+ const lines=['Imaginez une pièce','pleine de rires, sans','comprendre la blague.','Aujourd’hui, chaque','mot apparaît à','l’instant où il est dit.'];
  phoneBody(g,tex);const rings=[];for(let i=0;i<3;i++){const r=add(g,new THREE.TorusGeometry(.3,.018,8,48),new THREE.MeshBasicMaterial({color:0x40c8e0,transparent:true}),-1.15,.8,0);rings.push(r)}let last=-1;
  return{g,tick:t=>{rings.forEach((r,i)=>{const k=(t*.5+i/3)%1;r.scale.setScalar(.4+k*1.6);r.material.opacity=1-k});
   const n=Math.floor((t*2.2)%(lines.length*4+6));if(n===last)return;last=n;c.fillStyle='#0b0b0f';c.fillRect(0,0,256,512);c.fillStyle='#1c1c1e';rr(c,16,250,224,230,18);c.fill();
-  c.fillStyle='#40c8e0';c.font='600 16px -apple-system,Inter,sans-serif';c.fillText('Live Caption',30,278);c.fillStyle='#fff';c.font='500 19px -apple-system,Inter,sans-serif';
+  c.fillStyle='#40c8e0';c.font='600 16px -apple-system,Inter,sans-serif';c.fillText('Sous-titrage en direct',30,278);c.fillStyle='#fff';c.font='500 19px -apple-system,Inter,sans-serif';
   let left=n;for(let i=0;i<lines.length&&left>0;i++){const w=lines[i].split(' '),k=Math.min(w.length,left);c.fillText(w.slice(0,k).join(' '),30,312+i*27);left-=w.length}tex.needsUpdate=true}}},
 reader(){const g=new THREE.Group();add(g,new RoundedBoxGeometry(1.7,2.2,.1,5,.12),std(0x2c2c2e,{metalness:.4,roughness:.4}));
- add(g,new THREE.PlaneGeometry(1.5,1.95),new THREE.MeshBasicMaterial({map:ctex(300,390,(c,w,h)=>{c.fillStyle='#ecebe4';c.fillRect(0,0,w,h);c.fillStyle='#222';c.font='600 22px Georgia,serif';c.fillText('Chapter One',24,50);c.fillStyle='#555';for(let i=0;i<12;i++)c.fillRect(24,80+i*24,w-48-(i%4===3?90:0),8)}),toneMapped:false}),0,.03,.052);
+ add(g,new THREE.PlaneGeometry(1.5,1.95),new THREE.MeshBasicMaterial({map:ctex(300,390,(c,w,h)=>{c.fillStyle='#ecebe4';c.fillRect(0,0,w,h);c.fillStyle='#222';c.font='600 22px Georgia,serif';c.fillText('Chapitre premier',24,50);c.fillStyle='#555';for(let i=0;i<12;i++)c.fillRect(24,80+i*24,w-48-(i%4===3?90:0),8)}),toneMapped:false}),0,.03,.052);
  const books=[],cols=[0xff9f0a,0x0a84ff,0x30d158,0xff375f,0xbf5af2];cols.forEach((col,i)=>{const b=add(g,new THREE.BoxGeometry(.9,.18,.65),std(col,{roughness:.6}),1.55,-1.2+i*.2,0);books.push(b)});
  return{g,tick:t=>{const T=t%7;books.forEach((b,i)=>{const k=clamp((T-1-i*.8)/.9);const e=k*k*(3-2*k);b.position.set(lerp(1.55,0,e),lerp(-1.2+i*.2,0,e),lerp(0,.1,e));b.scale.setScalar(1-e*.9);b.rotation.y=e*2;b.visible=k<1})}}},
 globe(){const g=new THREE.Group();add(g,new THREE.SphereGeometry(.95,48,32),std(0x0a84ff,{roughness:.3,metalness:.2}));
  add(g,new THREE.SphereGeometry(.955,24,16),new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.22}));
  const land=ctex(512,256,(c,w,h)=>{c.fillStyle='rgba(0,0,0,0)';c.clearRect(0,0,w,h);c.fillStyle='#34c759';[[80,60,70,50],[110,150,40,70],[250,60,60,40],[260,130,50,70],[370,70,90,60],[420,170,40,30]].forEach(([x,y,a,b])=>{c.beginPath();c.ellipse(x,y,a,b,.3,0,7);c.fill()})});
  add(g,new THREE.SphereGeometry(.96,48,32),new THREE.MeshStandardMaterial({map:land,transparent:true,roughness:.6}));
- const words=[['Hello','#fff'],['Hola','#ffd60a'],['Bonjour','#fff'],['مرحبا','#30d158'],['你好','#ff9f0a'],['Ciao','#64d2ff']],sp=words.map(([w,c])=>{const s=sprite(w,.9,c,'#1c1c1e',64);g.add(s);return s});
+ const words=[['Bonjour','#fff'],['Hola','#ffd60a'],['Hello','#fff'],['مرحبا','#30d158'],['你好','#ff9f0a'],['Ciao','#64d2ff']],sp=words.map(([w,c])=>{const s=sprite(w,.9,c,'#1c1c1e',64);g.add(s);return s});
  return{g,tick:t=>{g.children[0].rotation.y=t*.3;g.children[1].rotation.y=t*.3;g.children[2].rotation.y=t*.3;sp.forEach((s,i)=>{const a=t*.4+i*1.047;s.position.set(Math.cos(a)*1.55,Math.sin(a*1.3+i)*.9,Math.sin(a)*1.55)})}}},
 tutor(){const g=new THREE.Group(),orb=add(g,new THREE.IcosahedronGeometry(.72,8),new THREE.MeshStandardMaterial({color:0x8e8cff,emissive:0x5e5ce6,emissiveIntensity:.7,roughness:.15,metalness:.2}),0,.45,0);
  const r1=add(g,new THREE.TorusGeometry(1.05,.02,12,96),glow(0xffffff,.8),0,.45,0),r2=add(g,new THREE.TorusGeometry(1.2,.015,12,96),glow(0x64d2ff,.8),0,.45,0);
@@ -436,17 +436,17 @@ jwst(){const g=new THREE.Group(),m=new THREE.Group();g.add(m);m.position.y=.45;m
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k;
 
 /* ---------- UI ---------- */
-let filter='All',idx=0,cur=null,next=null,swapT=1,rotY=-.35,rotX=0,vel=0,dragging=false;
+let filter='Tout',idx=0,cur=null,next=null,swapT=1,rotY=-.35,rotX=0,vel=0,dragging=false;
 const seg=$('#seg'),rail=$('#rail');
-seg.innerHTML=['All',...Object.keys(HALLS)].map(h=>`<button type="button" aria-pressed="${h==='All'}" data-h="${h}">${h}</button>`).join('');
-const list=()=>ITEMS.filter(i=>filter==='All'||i.hall===filter);
+seg.innerHTML=['Tout',...Object.keys(HALLS)].map(h=>`<button type="button" aria-pressed="${h==='Tout'}" data-h="${h}">${h}</button>`).join('');
+const list=()=>ITEMS.filter(i=>filter==='Tout'||i.hall===filter);
 function renderRail(){rail.innerHTML=list().map(it=>{const H=HALLS[it.hall];return`<button class="card" role="listitem" type="button" data-id="${it.id}" style="--c:var(${H.c})" aria-current="${ITEMS[idx].id===it.id}"><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true">${H.icon}</svg></span><b>${it.name}</b><small>${it.hall} · ${it.year}</small></button>`}).join('')}
 function show(i,dir=0){stopVO();idx=i;const it=ITEMS[i],H=HALLS[it.hall];
- const ch=$('#chip');ch.style.setProperty('--c',`var(${H.c})`);ch.innerHTML=`<svg viewBox="0 0 20 20" aria-hidden="true">${H.icon}</svg>${it.hall} hall`;
+ const ch=$('#chip');ch.style.setProperty('--c',`var(${H.c})`);ch.innerHTML=`<svg viewBox="0 0 20 20" aria-hidden="true">${H.icon}</svg>Aile ${it.hall}`;
  $('#year').textContent=it.year+' · '+it.tone;$('#name').textContent=it.name;$('#desc').textContent=it.desc;$('#dir').textContent=DIR[it.tone];
- const sents=it.vo.match(/[^.!?]+[.!?]+['"]?/g)||[it.vo];const vo=$('#vo');vo.textContent='';sents.forEach((s,k)=>{const sp=document.createElement('span');sp.textContent=s.trim()+' ';vo.append(sp)});vo.dataset.s=JSON.stringify(sents);
- const l=list(),p=l.findIndex(x=>x.id===it.id);$('#count').textContent=`${p+1} of ${l.length}`;
- stage.setAttribute('aria-label',`3D model: ${it.alt}`);
+ const sents=(it.vo.match(/[^.!?…]+(?:[.!?…]+(?:\s*»)?|$)/g)||[it.vo]).map(x=>x.trim()).filter(Boolean);const vo=$('#vo');vo.textContent='';sents.forEach((s,k)=>{const sp=document.createElement('span');sp.textContent=s.trim()+' ';vo.append(sp)});vo.dataset.s=JSON.stringify(sents);
+ const l=list(),p=l.findIndex(x=>x.id===it.id);$('#count').textContent=`${p+1} sur ${l.length}`;
+ stage.setAttribute('aria-label',`Modèle 3D : ${it.alt}`);
  rail.querySelectorAll('.card').forEach(c=>c.setAttribute('aria-current',c.dataset.id===it.id));const el=rail.querySelector(`[data-id="${it.id}"]`);if(el&&dir!==null)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest',inline:'nearest'});
  next=MODELS[it.model]();swapT=0;rotY=-.35;rotX=0}
 seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.h;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const l=list();renderRail();if(!l.includes(ITEMS[idx]))show(ITEMS.indexOf(l[0]));else show(idx)});
@@ -460,16 +460,16 @@ const up=()=>dragging=false;stage.addEventListener('pointerup',up);stage.addEven
 
 /* ---------- VOICE-OVER (browser speech, paced by the script's voice direction) ---------- */
 const synth=window.speechSynthesis,play=$('#play');let playing=0;
-const PACE={Emotional:{r:.86,p:.92,gap:450,turn:1100},Inspiring:{r:1,p:1.05,gap:260,turn:260},Awe:{r:.82,p:.9,gap:600,last:1600}};
+const PACE={'Émotion':{r:.86,p:.92,gap:450,turn:1100},'Inspiration':{r:1,p:1.05,gap:260,turn:260},'Émerveillement':{r:.82,p:.9,gap:600,last:1600}};
 function stopVO(){playing++;try{synth&&synth.cancel()}catch(e){}$('#vo').classList.remove('playing');$('#vo').querySelectorAll('span').forEach(s=>s.classList.remove('on'));setPlay(false)}
-function setPlay(on){play.querySelector('span').textContent=on?'Stop':'Play voice-over';play.querySelector('svg').innerHTML=on?'<rect x="5" y="5" width="10" height="10" rx="2" fill="currentColor"/>':'<path d="M6 4.5v11l9-5.5z" fill="currentColor"/>'}
+function setPlay(on){play.querySelector('span').textContent=on?'Arrêter':'Écouter la voix off';play.querySelector('svg').innerHTML=on?'<rect x="5" y="5" width="10" height="10" rx="2" fill="currentColor"/>':'<path d="M6 4.5v11l9-5.5z" fill="currentColor"/>'}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function say(text,o){return new Promise(res=>{const u=new SpeechSynthesisUtterance(text);const v=synth.getVoices().find(v=>/en-(GB|US)/.test(v.lang)&&/Daniel|Samantha|Google UK|Karen|Serena|Arthur/.test(v.name))||synth.getVoices().find(v=>/^en/.test(v.lang));if(v)u.voice=v;u.rate=o.r;u.pitch=o.p;u.onend=res;u.onerror=res;synth.speak(u)})}
+function say(text,o){return new Promise(res=>{const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';const v=synth.getVoices().find(v=>/^fr-FR/.test(v.lang)&&/Thomas|Amélie|Audrey|Aurélie|Google/.test(v.name))||synth.getVoices().find(v=>/^fr/.test(v.lang));if(v)u.voice=v;u.rate=o.r;u.pitch=o.p;u.onend=res;u.onerror=res;synth.speak(u)})}
 if(!synth)play.hidden=true;
-play.onclick=async()=>{if(play.querySelector('span').textContent==='Stop')return stopVO();stopVO();const run=playing,it=ITEMS[idx],o=PACE[it.tone],vo=$('#vo'),spans=[...vo.querySelectorAll('span')];
+play.onclick=async()=>{if(play.querySelector('span').textContent==='Arrêter')return stopVO();stopVO();const run=playing,it=ITEMS[idx],o=PACE[it.tone],vo=$('#vo'),spans=[...vo.querySelectorAll('span')];
  vo.classList.add('playing');setPlay(true);
  for(let k=0;k<spans.length;k++){if(run!==playing)return;spans.forEach((s,j)=>s.classList.toggle('on',j===k));await say(spans[k].textContent,o);if(run!==playing)return;
-  const nxt=spans[k+1]?.textContent||'';await wait(o.last&&k===spans.length-2?o.last:/^(Then|Until|Today|Now|In less)/.test(nxt)&&o.turn?o.turn:o.gap)}
+  const nxt=spans[k+1]?.textContent||'';await wait(o.last&&k===spans.length-2?o.last:/^(Puis|Jusqu|Aujourd|En moins)/.test(nxt)&&o.turn?o.turn:o.gap)}
  if(run===playing)stopVO()};
 
 /* ---------- LOOP ---------- */
