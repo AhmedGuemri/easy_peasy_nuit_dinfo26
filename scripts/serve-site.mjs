@@ -32,8 +32,9 @@ const TYPES = {
   '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.webmanifest': 'application/manifest+json',
 };
 
+// no-store: while testing, a reload always shows the latest build (never a cached copy).
 const send = (res, status, body, type = 'application/json') => {
-  res.writeHead(status, { 'Content-Type': type });
+  res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store' });
   res.end(type === 'application/json' ? JSON.stringify(body) : body);
 };
 
