@@ -204,7 +204,7 @@ export function InfoPanel() {
   if (panel.gate) return <Gate title={panel.title} subtitle={panel.subtitle} onClose={close} />;
   if (panel.terminal) return <Terminal title={panel.title} subtitle={panel.subtitle} intro={panel.text} onClose={close} />;
   return (
-    <div className="absolute inset-0 z-30 flex items-center justify-center bg-ink/60 px-6 backdrop-blur-sm" onClick={close}>
+    <div className="subtitle-room absolute inset-0 z-30 flex items-center justify-center bg-ink/60 px-6 backdrop-blur-sm" onClick={close}>
       <div
         role="dialog"
         aria-label={panel.title}

@@ -2,10 +2,11 @@ import type { NarrationLine } from '../engine/types';
 
 /**
  * Narrator lines. The key is the line id used by `narrate` actions.
- * The narrator is Kairo, the museum's floating hourglass: each line appears in its speech
- * bubble, and `mood` sets the colour of its eyes while it speaks (default 'idle').
- * Voice file: drop `public/audio/<id>.mp3` (or set `audio`). Without a file,
- * the bubble is shown on its own for a duration based on its length.
+ * The narrator is Kairo, the museum's floating hourglass: each line is spoken and shown as a
+ * subtitle at the bottom of the screen, and `mood` sets the colour of its eyes (default 'idle').
+ * Voice file: `public/audio/<id>.mp3`, generated with Deepgram by `npm run voices` (run it again
+ * after adding or changing a line), or set `audio` to use another file. Without a file, the
+ * subtitle is shown on its own for a duration based on its length.
  *
  * The `vo_*` lines are the exhibits' voice-overs, translated from the script
  * "Inventions That Changed Our Lives". Voice direction, by tone:

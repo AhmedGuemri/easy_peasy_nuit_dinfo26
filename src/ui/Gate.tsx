@@ -138,7 +138,7 @@ export function Gate({ title, subtitle, onClose }: { title: string; subtitle?: s
   const optionStyle = (state: 'good' | 'bad' | null) => (state ? { borderColor: state === 'good' ? OK : BAD } : undefined);
 
   return (
-    <div className="absolute inset-0 z-30 flex items-center justify-center bg-ink/60 px-4 backdrop-blur-sm" onClick={onClose}>
+    <div className="subtitle-room absolute inset-0 z-30 flex items-center justify-center bg-ink/60 px-4 backdrop-blur-sm" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"

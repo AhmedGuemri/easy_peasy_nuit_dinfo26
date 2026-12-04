@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { findObject, getRoom, items, narrationLines } from '../content';
 import { inspect, interactLabel, interactWith } from '../engine/actions';
-import { bubble, MOOD_COLOR } from '../engine/kairo';
+import { MOOD_COLOR } from '../engine/kairo';
 import { requestLock } from '../engine/pointerLock';
 import { overlayOpen, useGame } from '../engine/store';
 
@@ -13,16 +13,31 @@ function Key({ children }: { children: ReactNode }) {
   );
 }
 
-const setBubble = (el: HTMLDivElement | null) => {
-  bubble.el = el;
-};
-const setBubbleTail = (el: HTMLSpanElement | null) => {
-  bubble.tail = el;
+/** The subtitle's distance from the bottom edge (bottom-14), plus a gap above it. */
+const SUBTITLE_BOTTOM = 56;
+const SUBTITLE_GAP = 12;
+
+/**
+ * While the subtitle is shown, publish the space it takes in --subtitle-space (see index.css):
+ * windows and the inspect caption move up to make room, then settle back when it goes.
+ */
+const reserveSubtitleSpace = (el: HTMLDivElement) => {
+  const root = document.documentElement.style;
+  const update = () => root.setProperty('--subtitle-space', `${Math.ceil(el.offsetHeight) + SUBTITLE_BOTTOM + SUBTITLE_GAP}px`);
+  const observer = new ResizeObserver(update);
+  observer.observe(el);
+  update();
+  return () => {
+    observer.disconnect();
+    root.setProperty('--subtitle-space', '0px');
+  };
 };
 
 /**
- * Kairo's speech bubble: the narrator's lines. The 3D Kairo (scene/Kairo.tsx) moves it next to
- * itself every frame, or docks it at the bottom of the screen when it is out of view.
+ * Kairo's subtitles: the narrator's lines, always at the bottom centre of the screen. The left
+ * border and the name take the colour of Kairo's mood, like its eyes. Layer 35: above the game's
+ * windows (panels, terminal, door audit, inspect view: 30), which make room for it, and below the
+ * pause and start menus (40).
  */
 function KairoBubble() {
   const subtitle = useGame((s) => s.subtitle);
@@ -31,12 +46,7 @@ function KairoBubble() {
   if (!subtitle || interrogating) return null;
   const colour = MOOD_COLOR[mood];
   return (
-    <div
-      ref={setBubble}
-      className="pointer-events-none absolute left-0 top-0 z-20 w-[min(34rem,calc(100vw-2rem))]"
-      // Hidden until Kairo has put it in place.
-      style={{ opacity: 0, willChange: 'transform' }}
-    >
+    <div ref={reserveSubtitleSpace} className="pointer-events-none absolute bottom-14 left-1/2 z-35 w-[min(34rem,calc(100vw-2rem))] -translate-x-1/2">
       <div key={subtitle} className="rise rounded-xl border border-l-4 border-ivory/15 bg-ink/85 px-5 py-3 shadow-xl" style={{ borderLeftColor: colour }}>
         <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.3em]" style={{ color: colour }}>
           <span className="h-2 w-2 rounded-full" style={{ background: colour }} />
@@ -46,12 +56,6 @@ function KairoBubble() {
           {subtitle}
         </p>
       </div>
-      <span
-        ref={setBubbleTail}
-        aria-hidden
-        className="absolute top-full -ml-2 h-0 w-0 border-x-8 border-t-10 border-x-transparent border-t-ink/85"
-        style={{ display: 'none' }}
-      />
     </div>
   );
 }

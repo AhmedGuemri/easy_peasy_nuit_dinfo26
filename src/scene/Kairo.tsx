@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { findObject, narrationLines } from '../content';
 import { blocked, roomColliders, type Box } from '../engine/collision';
-import { bubble, deskSeat, KAIRO_FOLLOW_Y, kairoPosition, MOOD_COLOR, type KairoMood } from '../engine/kairo';
+import { deskSeat, KAIRO_FOLLOW_Y, kairoPosition, MOOD_COLOR, type KairoMood } from '../engine/kairo';
 import { player } from '../engine/player';
 import { useGame, type GameState } from '../engine/store';
 import type { RoomDef } from '../engine/types';
@@ -28,13 +28,6 @@ const GUIDE_SIDE = 0.8;
 const PERSONAL_SPACE = 0.9;
 /** How fast Kairo circles round the player when it has to (radians per second). */
 const ORBIT_SPEED = 3.5;
-/** Gap between Kairo and the bottom of its speech bubble, in pixels. */
-const BUBBLE_GAP = 22;
-const SCREEN_MARGIN = 16;
-/** Gap between Kairo and the bubble when the bubble sits beside it. */
-const SIDE_GAP = 48;
-/** Where the bubble docks when Kairo is off screen: this far above the bottom edge. */
-const DOCK_BOTTOM = 56;
 
 const noRaycast = () => null;
 
@@ -60,11 +53,10 @@ function moodOf(s: GameState): KairoMood {
 /**
  * Kairo, the museum's guide and narrator: a floating hourglass with a screen face. It follows
  * the player, flies to an exhibit while talking about it, sits behind its desk during an
- * interrogation, and keeps its speech bubble next to it on screen. It is not clickable.
+ * interrogation, and moves its mouth while its lines play. It is not clickable.
  */
 export function Kairo({ room }: { room: RoomDef }) {
   const camera = useThree((s) => s.camera);
-  const size = useThree((s) => s.size);
   const epoch = useGame((s) => s.epoch);
 
   const body = useRef<THREE.Group>(null);
@@ -91,13 +83,9 @@ export function Kairo({ room }: { room: RoomDef }) {
     snap: true,
     colliders: null as { room: RoomDef; flags: unknown; boxes: Box[] } | null,
     blinkIn: 3,
-    // Speech bubble, on screen
-    bubbleEl: null as HTMLElement | null,
-    bx: 0,
-    by: 0,
   });
   const walls = useMemo(() => wallBoxes(room), [room]);
-  const tmp = useMemo(() => ({ v: new THREE.Vector3(), colour: new THREE.Color() }), []);
+  const tmp = useMemo(() => ({ colour: new THREE.Color() }), []);
 
   // A new game or a loaded save: appear next to the player instead of flying across the hall.
   useEffect(() => {
@@ -222,54 +210,6 @@ export function Kairo({ room }: { room: RoomDef }) {
     const talking = !!s.subtitle && s.phase === 'playing' && !s.interrogation;
     if (mouth.current) mouth.current.scale.y = talking ? 1 + 2.2 * Math.abs(Math.sin(t * 11)) * Math.abs(Math.sin(t * 3.7 + 1)) : 1;
 
-    /* ----- Speech bubble: next to Kairo on screen, or docked at the bottom when Kairo is out of view ----- */
-    const el = bubble.el;
-    if (!el) {
-      k.bubbleEl = null;
-      return;
-    }
-    const w = el.offsetWidth;
-    const h = el.offsetHeight;
-    camera.updateMatrixWorld();
-    const p = tmp.v.set(k.pos.x, k.pos.y + 0.16, k.pos.z).project(camera);
-    const onScreen = p.z > -1 && p.z < 1 && Math.abs(p.x) < 0.98 && Math.abs(p.y) < 0.98;
-    const sx = ((p.x + 1) / 2) * size.width;
-    const sy = ((1 - p.y) / 2) * size.height;
-    const clampX = (v: number) => Math.min(Math.max(v, SCREEN_MARGIN), size.width - w - SCREEN_MARGIN);
-    const clampY = (v: number) => Math.min(Math.max(v, SCREEN_MARGIN), size.height - h - SCREEN_MARGIN);
-    let x: number;
-    let y: number;
-    if (onScreen && sy - h - BUBBLE_GAP >= SCREEN_MARGIN) {
-      // Above Kairo.
-      x = clampX(sx - w / 2);
-      y = sy - h - BUBBLE_GAP;
-    } else if (onScreen) {
-      // No room above (Kairo high on screen): beside it, towards the middle of the screen.
-      x = clampX(sx > size.width / 2 ? sx - w - SIDE_GAP : sx + SIDE_GAP);
-      y = clampY(sy - h / 2);
-    } else {
-      x = (size.width - w) / 2;
-      y = size.height - h - DOCK_BOTTOM;
-    }
-    if (k.bubbleEl !== el) {
-      // A new bubble: put it in place at once, then show it.
-      k.bubbleEl = el;
-      k.bx = x;
-      k.by = y;
-      el.style.opacity = '1';
-    } else {
-      const f = 1 - Math.exp(-dt * 14);
-      k.bx += (x - k.bx) * f;
-      k.by += (y - k.by) * f;
-    }
-    el.style.transform = `translate3d(${k.bx.toFixed(1)}px, ${k.by.toFixed(1)}px, 0)`;
-    const tail = bubble.tail;
-    if (tail) {
-      // The tail points down at Kairo when Kairo is below the bubble.
-      const pointing = onScreen && sy > k.by + h;
-      tail.style.display = pointing ? 'block' : 'none';
-      if (pointing) tail.style.left = `${Math.min(Math.max(sx - k.bx, 22), w - 22).toFixed(1)}px`;
-    }
   });
 
   return (

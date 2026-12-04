@@ -60,11 +60,33 @@ input:focus-visible {
   animation: room-fade 1.7s ease-in forwards;
 }
 
+/*
+ * Kairo's subtitle (ui/Hud.tsx) publishes the space it takes at the bottom of the screen in
+ * --subtitle-space while it is shown (0 otherwise). Game windows and the inspect caption make
+ * room for it, so a line spoken while one is open never covers its buttons or text.
+ */
+.subtitle-room {
+  padding-bottom: var(--subtitle-space, 0px);
+  transition: padding-bottom 0.25s ease;
+}
+.subtitle-room > [role='dialog'] {
+  max-height: min(90vh, calc(100vh - var(--subtitle-space, 0px) - 2rem));
+  overflow-y: auto;
+}
+.subtitle-room-caption {
+  padding-bottom: calc(2.5rem + var(--subtitle-space, 0px));
+  transition: padding-bottom 0.25s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rise {
     animation: none;
   }
   .room-fade {
     animation-duration: 0.4s;
+  }
+  .subtitle-room,
+  .subtitle-room-caption {
+    transition: none;
   }
 }

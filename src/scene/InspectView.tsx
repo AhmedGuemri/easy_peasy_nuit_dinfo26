@@ -32,7 +32,7 @@ export function InspectView() {
         <OrbitControls makeDefault enablePan={false} />
       </Canvas>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 px-6 pb-10 text-center">
+      <div className="pointer-events-none subtitle-room-caption absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 px-6 text-center">
         <p className="text-xs uppercase tracking-[0.3em] text-brass">Inspection</p>
         <h2 className="font-display text-4xl">{obj.name}</h2>
         <p className="max-w-xl text-ivory/80">{obj.inspect.description}</p>

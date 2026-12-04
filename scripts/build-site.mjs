@@ -13,7 +13,11 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const run = (cwd, cmd, args) => {
-  const r = spawnSync(cmd, args, { cwd, stdio: 'inherit', shell: process.platform === 'win32' });
+  // Windows needs a shell to find npm/npx (.cmd files), and the shell does not quote arguments:
+  // quote any with spaces, or a path such as D:\my folder\dist is split in two.
+  const shell = process.platform === 'win32';
+  const quoted = shell ? args.map((a) => (/\s/.test(a) ? `"${a}"` : a)) : args;
+  const r = spawnSync(cmd, quoted, { cwd, stdio: 'inherit', shell });
   if (r.status !== 0) process.exit(r.status ?? 1);
 };
 const buildGame = (dir, base, outDir) => {
