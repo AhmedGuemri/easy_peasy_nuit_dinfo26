@@ -1,0 +1,105 @@
+import type { NarrationLine } from '../engine/types';
+
+/**
+ * Narrator lines. The key is the line id used by `narrate` actions.
+ * Voice file: drop `public/audio/<id>.mp3` (or set `audio`). Without a file,
+ * the subtitle is shown on its own for a duration based on its length.
+ *
+ * The `vo_*` lines are the exhibits' voice-overs, translated from the script
+ * "Inventions That Changed Our Lives". Voice direction, by tone:
+ * - Émotion: start slow and low, pause after the problem, then lift on the solution.
+ * - Inspiration: warm and upbeat.
+ * - Émerveillement: hushed and wondering, with a long pause before the last line.
+ * The other lines (atrium, wing entrances, TV, mobile) are still placeholders.
+ */
+export const narrationLines: Record<string, NarrationLine> = {
+  /* ----- Atrium ----- */
+  intro: {
+    text: "Voici l'histoire de quelqu'un qui entra dans un musée désert. Ce quelqu'un, c'est vous.",
+  },
+  intro_2: {
+    text: 'Quatre ailes s’offraient à vous. Une personne raisonnable commencerait par celle d’en face.',
+  },
+  atrium_plaque: {
+    text: 'Vous avez lu la plaque. Vous connaissez désormais le plan, ce qui ne vous empêchera pas de vous perdre.',
+  },
+
+  /* ----- Entering each wing ----- */
+  enter_communication: {
+    text: "L'aile de la communication. Des siècles passés à chercher comment se parler, et vous voilà seul, dans une salle silencieuse.",
+  },
+  enter_medicine: {
+    text: "L'aile de la médecine. Ne touchez à rien. Surtout pas aux bocaux.",
+  },
+  enter_knowledge: {
+    text: "L'aile du savoir et de l'éducation. Vous sentiez que vous alliez apprendre quelque chose. Ou pas.",
+  },
+  enter_space: {
+    text: "L'aile de l'espace. L'univers est immense. La salle, nettement moins.",
+  },
+
+  /* ----- Médecine (voice-overs) ----- */
+  // Émotion
+  vo_mrna: {
+    text: 'Le monde s’est tu. Les hôpitaux débordaient. Des familles se disaient adieu à travers une vitre. Puis, après des décennies d’un travail discret auquel presque personne ne croyait, un message fut écrit pour nos cellules. En moins d’un an, l’espoir est arrivé dans un minuscule flacon.',
+  },
+  // Émotion
+  vo_hpv: {
+    text: 'Pendant des générations, des mères, des sœurs et des filles ont été emportées par un cancer que nous ne savions pas arrêter. Aujourd’hui, une simple injection faite à un enfant peut l’arrêter avant même qu’il ne commence. Toute une génération pourrait grandir sans jamais connaître son nom.',
+  },
+  // Émotion
+  vo_gene: {
+    text: 'Certains enfants grandissaient en regardant le monde s’effacer peu à peu dans l’obscurité. Les médecins ne pouvaient que dire : il n’y a rien à faire. Jusqu’à aujourd’hui. Un traitement, un gène sain, et pour la première fois, ils ont pu voir les étoiles, et le visage de leur mère.',
+  },
+
+  /* ----- Communication (voice-overs) ----- */
+  // Émotion
+  vo_videocall: {
+    text: 'La distance, c’était attendre des lettres, manquer les premiers pas, oublier le son d’une voix. Aujourd’hui, une grand-mère, à des océans de là, peut regarder son petit-enfant souffler ses bougies, en direct. Les kilomètres existent toujours, mais ils ne veulent plus dire adieu.',
+  },
+  // Inspiration
+  vo_messaging: {
+    text: 'Un message coûtait de l’argent. Et pour beaucoup de familles loin de chez elles, c’était de l’argent qu’elles n’avaient pas. Puis les mots sont devenus gratuits. Aujourd’hui, des milliards de personnes restent en contact, un message à la fois, où qu’elles soient.',
+  },
+  // Émotion
+  vo_caption: {
+    text: 'Imaginez une pièce pleine de rires, sans comprendre la blague. Pour des millions de personnes sourdes, c’était le quotidien. Aujourd’hui, chaque mot apparaît à l’instant où il est prononcé. Plus personne n’a à rester en dehors de la conversation.',
+  },
+  tv_on: {
+    text: "Vous avez allumé le téléviseur. Comme si vous n'aviez rien de mieux à faire.",
+  },
+  tv_off: {
+    text: "Vous l'avez éteint. La pièce sembla soudain plus silencieuse.",
+  },
+
+  /* ----- Savoir & éducation (voice-overs) ----- */
+  // Inspiration
+  vo_ereader: {
+    text: 'Toute une bibliothèque, plus légère qu’un seul livre. N’importe quelle histoire, dans n’importe quelle langue, à n’importe quelle heure, avec un texte aussi grand que vos yeux en ont besoin. Lire ne dépend plus de l’endroit où l’on vit.',
+  },
+  // Inspiration
+  vo_languages: {
+    text: 'Apprendre une langue, c’était des cours coûteux et des années d’étude. Aujourd’hui, ça tient dans la poche. Cinq minutes par jour, et le monde devient un peu plus petit.',
+  },
+  // Inspiration
+  vo_ai_tutor: {
+    text: 'Tous les enfants ne peuvent pas se payer un professeur particulier. Toutes les questions ne peuvent pas attendre demain. Aujourd’hui, chaque élève a un guide patient, qui ne se lasse jamais de demander : « Tu veux que je t’explique autrement ? »',
+  },
+
+  /* ----- Espace (voice-overs) ----- */
+  // Émerveillement
+  vo_blackhole: {
+    text: 'Pendant un siècle, les trous noirs n’étaient que des équations, invisibles, impossibles à voir. Puis la Terre est devenue un télescope. Et pour la première fois, l’humanité a regardé dans le noir… et l’a vu la regarder en retour.',
+  },
+  // Émerveillement
+  vo_rocket: {
+    text: 'Pendant soixante ans, chaque fusée construite était jetée après un seul vol. Puis l’une d’elles est revenue. Elle s’est posée debout, prête à repartir, et la porte de l’espace est enfin restée ouverte.',
+  },
+  // Émerveillement
+  vo_webb: {
+    text: 'Trente ans de rêve. Un miroir doré qui se déploie à un million et demi de kilomètres de chez nous. Et aujourd’hui, nous voyons une lumière partie des premières galaxies avant même que la Terre n’existe. Nous regardons l’aube du temps.',
+  },
+  mobile_look: {
+    text: 'Vous avez levé les yeux vers les planètes. Elles ne vous ont pas rendu votre regard.',
+  },
+};

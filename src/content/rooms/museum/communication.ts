@@ -1,0 +1,113 @@
+import { captionTablet, messagingPhone, videoCallPhone } from '../../prefabs';
+import { buildSection, wallPainting } from './section';
+
+/** West wing ("Technology" in the script). Coordinates are wing coordinates (see section.ts). */
+export const communication = buildSection({
+  id: 'communication',
+  name: 'Communication',
+  sign: { title: 'COMMUNICATION', subtitle: 'Se parler, de loin' },
+  placement: { origin: [-7, 0], turn: 1 },
+  walls: '#8c4f3f',
+  floor: '#6b5a48',
+  accent: '#ffc39a',
+  enterLine: 'enter_communication',
+  exhibits: [
+    {
+      id: 'comm_videocall',
+      name: 'Appel vidéo',
+      at: [-2.4, -3.5],
+      pedestal: { width: 0.7 },
+      item: videoCallPhone(),
+      plaque: {
+        title: 'Appel vidéo',
+        subtitle: 'Sur téléphone · vers 2010',
+        text: 'Voir et parler à quelqu’un face à face, en temps réel, depuis sa poche, n’importe où dans le monde. L’appel vidéo sur téléphone s’est généralisé vers 2010.',
+      },
+      voiceOver: 'vo_videocall',
+      inspect: 'Sur l’écran, un enfant s’apprête à souffler ses bougies. Quelqu’un, très loin, le regarde.',
+    },
+    {
+      id: 'comm_messaging',
+      name: 'Messagerie gratuite',
+      at: [-2.4, -8],
+      pedestal: { width: 0.7 },
+      item: messagingPhone(),
+      plaque: {
+        title: 'Messagerie gratuite',
+        subtitle: 'Textes, photos et messages vocaux',
+        text: 'Des applications qui permettent d’envoyer gratuitement des textes, des photos et des messages vocaux par Internet, sans payer de SMS coûteux ni de frais internationaux.',
+      },
+      voiceOver: 'vo_messaging',
+      inspect: 'Des bulles de conversation, empilées comme des souvenirs.',
+    },
+    {
+      id: 'comm_caption',
+      name: 'Sous-titrage en direct',
+      at: [2.4, -8],
+      pedestal: { width: 0.7 },
+      item: captionTablet(),
+      plaque: {
+        title: 'Sous-titrage en direct',
+        subtitle: 'La parole devient texte, instantanément',
+        text: 'Une technologie qui transforme instantanément la parole en texte à l’écran, pour les vidéos, les appels et les conversations. Une aide précieuse pour les personnes sourdes et malentendantes.',
+      },
+      voiceOver: 'vo_caption',
+      inspect: 'Les mots s’affichent en bas de l’écran, au rythme des voix.',
+    },
+  ],
+  objects: [
+    {
+      id: 'comm_tv',
+      name: 'Vieux téléviseur',
+      position: [3.4, 0, -4],
+      rotation: [0, -Math.PI / 2, 0],
+      collider: [0.55, 0.72],
+      shape: { kind: 'tv', video: 'videos/tv.mp4', on: [{ type: 'flag', flag: 'tvOn' }], volume: 0.8 },
+      interact: {
+        label: 'Allumer',
+        labelWhen: [{ when: [{ type: 'flag', flag: 'tvOn' }], label: 'Éteindre' }],
+        actions: [
+          { type: 'toggleFlag', flag: 'tvOn' },
+          {
+            type: 'if',
+            when: [{ type: 'flag', flag: 'tvOn' }],
+            then: [{ type: 'narrate', line: 'tv_on' }],
+            else: [{ type: 'narrate', line: 'tv_off' }],
+          },
+        ],
+      },
+      inspect: { description: 'Un poste à tube cathodique, avec ses antennes en oreilles de lapin.' },
+    },
+    wallPainting({
+      id: 'comm_painting_letter',
+      name: 'La Lettre',
+      wall: 'left',
+      along: -5.8,
+      size: [1.1, 1.4],
+      palette: ['#3b2a22', '#e8dcc0', '#a6452f', '#c9973f'],
+      label: { title: 'La Lettre', artist: 'Anonyme', year: 'XVIIIe siècle' },
+      inspect: 'Quelqu’un écrit. On ne saura jamais à qui.',
+    }),
+    wallPainting({
+      id: 'comm_painting_signal',
+      name: 'Le Signal',
+      wall: 'right',
+      along: -8.6,
+      size: [1.3, 1.0],
+      palette: ['#1f2b3a', '#e6b450', '#efe6d5', '#8c4f3f'],
+      label: { title: 'Le Signal', artist: 'Atelier anonyme', year: '1912' },
+      inspect: 'Des ondes, ou peut-être des vagues.',
+    }),
+    wallPainting({
+      id: 'comm_painting_voices',
+      name: 'Les Voix lointaines',
+      wall: 'end',
+      along: 0,
+      y: 2,
+      size: [2.6, 1.7],
+      palette: ['#2a1d18', '#d98c5f', '#efe6d5', '#4f6d8a', '#c9973f'],
+      label: { title: 'Les Voix lointaines', artist: 'Anonyme', year: '1968' },
+      inspect: 'Une foule de visages, tous tournés vers quelqu’un qui n’est pas là.',
+    }),
+  ],
+});

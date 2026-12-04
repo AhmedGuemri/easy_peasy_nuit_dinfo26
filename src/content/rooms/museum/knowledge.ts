@@ -1,0 +1,96 @@
+import { bookshelf, eReader, languagePhone, tutorLaptop } from '../../prefabs';
+import { buildSection, wallPainting } from './section';
+
+/** South wing. Coordinates are wing coordinates (see section.ts). */
+export const knowledge = buildSection({
+  id: 'knowledge',
+  name: 'Savoir & éducation',
+  sign: { title: 'SAVOIR & ÉDUCATION', subtitle: 'Apprendre et transmettre' },
+  placement: { origin: [0, 7], turn: 2 },
+  walls: '#3e5a46',
+  floor: '#5e4632',
+  accent: '#ffe2a8',
+  enterLine: 'enter_knowledge',
+  exhibits: [
+    {
+      id: 'know_ereader',
+      name: 'Liseuse',
+      at: [-2.6, -3.5],
+      pedestal: { width: 0.7 },
+      item: eReader(),
+      plaque: {
+        title: 'Liseuse',
+        subtitle: 'Popularisée en 2007',
+        text: 'Un appareil léger qui contient des milliers de livres, avec une taille de texte réglable et un écran qui ménage les yeux.',
+      },
+      voiceOver: 'vo_ereader',
+      inspect: 'Des milliers de livres, et pourtant elle pèse moins que n’importe lequel de ceux d’à côté.',
+    },
+    {
+      id: 'know_languages',
+      name: 'Application de langues',
+      at: [2.6, -3.5],
+      pedestal: { width: 0.7 },
+      item: languagePhone(),
+      plaque: {
+        title: 'Apprendre les langues',
+        subtitle: 'Applications gratuites',
+        text: 'Des applications gratuites, conçues comme des jeux, qui enseignent une nouvelle langue en quelques minutes par jour, depuis n’importe quel téléphone.',
+      },
+      voiceOver: 'vo_languages',
+      inspect: '« Bonjour », dans plusieurs langues. Combien en connaissez-vous ?',
+    },
+    {
+      id: 'know_ai_tutor',
+      name: 'Tuteur IA',
+      at: [0, -8],
+      pedestal: { width: 0.8 },
+      item: tutorLaptop(),
+      plaque: {
+        title: 'Tuteurs IA',
+        subtitle: 'Disponibles jour et nuit',
+        text: 'Des assistants d’intelligence artificielle qui expliquent les leçons, répondent aux questions et s’adaptent au rythme de chaque élève, 24 heures sur 24.',
+      },
+      voiceOver: 'vo_ai_tutor',
+      inspect: 'L’écran attend votre question. Il a tout son temps.',
+    },
+  ],
+  objects: [
+    {
+      id: 'know_bookshelf',
+      name: 'Bibliothèque',
+      position: [-4.75, 0, -6],
+      rotation: [0, Math.PI / 2, 0],
+      collider: [0.4, 1.6],
+      shape: bookshelf(),
+      inspect: { description: 'Des livres de toutes tailles. Aucun titre n’est lisible.' },
+    },
+    {
+      id: 'know_blackboard',
+      name: 'Tableau noir',
+      position: [0, 1.8, -11.96],
+      shape: {
+        kind: 'sign',
+        size: [3.4, 1.6],
+        text: 'a² + b² = c²',
+        subtitle: 'E = mc²   ·   π ≈ 3,14159',
+        font: 'chalk',
+        background: '#2d3b32',
+        color: '#ecebe4',
+        frame: '#5e4632',
+        glow: 0.15,
+      },
+      inspect: { description: 'Quelqu’un a oublié d’effacer la leçon.' },
+    },
+    wallPainting({
+      id: 'know_painting_school',
+      name: 'L’École du soir',
+      wall: 'right',
+      along: -7,
+      size: [1.5, 1.1],
+      palette: ['#2b3a2e', '#e8d8b0', '#c97b63', '#56708a'],
+      label: { title: 'L’École du soir', artist: 'Anonyme', year: '1887' },
+      inspect: 'Des élèves penchés sur leurs cahiers, à la lueur d’une lampe.',
+    }),
+  ],
+});

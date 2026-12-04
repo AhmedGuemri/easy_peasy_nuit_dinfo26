@@ -1,0 +1,152 @@
+# La Galerie
+
+A narrative 3D first-person game that runs in the browser. You explore a deserted museum and touch, pick up or inspect its exhibits, while a narrator comments on what you do, in the spirit of *The Stanley Parable*. Movement works either with keyboard and mouse or by clicking on the floor, like Google Maps Street View.
+
+The museum is a central atrium with four wings, one per field:
+
+```
+                 Espace (north)
+                 ┌──────────┐
+┌────────────────┤          ├────────────────┐
+│ Communication     atrium        Médecine   │
+│    (west)                        (east)    │
+└────────────────┤  start   ├────────────────┘
+                 └──────────┘
+          Savoir & éducation (south)
+```
+
+Each wing shows three inventions that changed our lives, taken from the script *Inventions That Changed Our Lives* and translated into French:
+
+| Wing | Inventions |
+|---|---|
+| Médecine | mRNA vaccines, HPV vaccine, gene therapy for inherited blindness |
+| Communication | video calling on phones, free internet messaging, Live Caption |
+| Savoir & éducation | e-readers, language-learning apps, AI tutors |
+| Espace | first photo of a black hole, reusable rockets, James Webb Space Telescope |
+
+Each one stands on a pedestal with a plaque (the short description). Its narrator voice-over plays the first time you walk up to it and can be replayed with *Écouter*. The atrium script, the wing entrance lines, the paintings and the decor are still **placeholder content**.
+
+- **Stack:** React 19, React Three Fiber + drei, Three.js, Zustand, Tailwind CSS 4, Vite, TypeScript
+- **Platform:** desktop browsers (mouse and keyboard)
+- **Game language:** French (UI and subtitles)
+
+## Running it
+
+```bash
+npm install
+npm run dev        # dev server, http://localhost:5173
+npm run build      # type check + production build in dist/
+npm run preview    # serve the production build
+```
+
+## Features
+
+| Area | What it does |
+|---|---|
+| Control modes | Chosen on the start screen and switchable from the pause menu (Esc). |
+| Keyboard + mouse | ZQSD / WASD / arrows to walk, Shift to run, mouse to look (pointer lock), `E` or left click to interact, `F` to inspect. |
+| Click to move | Click the floor to glide there in a straight line, stopping at the first obstacle. Drag to look around. Click an object within reach for an *interact / Inspecter* menu; a distant object makes you walk up to it first. |
+| Narration | Lines are queued and play one after another, triggered by entering zones or by interactions. Each line shows a subtitle and plays `public/audio/<id>.mp3` if that file exists. Without the file, the subtitle stays on screen for a time based on its length. |
+| Interactions | Narrator lines, world changes (flags: lights, doors), info panels, and pick-up into an inventory. Conditions (flags, items held) choose what happens. |
+| Inspection | A rotatable, zoomable 3D close-up of the object over the blurred room. |
+| Museum hall | Atrium plus four wings. Each wing has its own wall colour and coloured light (Espace has a starry ceiling), a title sign over its entrance, and a narrator line the first time you walk in. The name of the section you are in is shown at the top left. |
+| Object types | Signs (text panels, also used for the blackboard); paintings with an optional museum wall label (title, artist, year); a pedestal with an engraved brass plaque (short title in 3D, full text in a panel); an old CRT TV that switches on and off, plays an mp4 with sound coming from the set, and shows static until its video file exists. |
+| Saving | Automatic, in the browser's `localStorage`: position, flags, inventory, triggers already fired, control mode, volume and graphics quality. *Continuer* on the start screen resumes; finishing the game clears the save. |
+
+## Project layout
+
+```
+src/
+  content/          story data: the only folder to edit for new content
+    rooms/museum/
+      index.ts          the hall: atrium, lights, start point, assembles the wings
+      section.ts        wing builder and helpers: exhibit(), wallPainting()
+      communication.ts  one file per wing, written in wing coordinates
+      medicine.ts
+      knowledge.ts
+      space.ts
+    prefabs.ts        exhibit shapes built from primitives (telephone, globe, rocket…)
+    narration.ts      narrator lines (id → French text, optional audio path)
+    items.ts          inventory items
+    index.ts          room registry, game title and tagline
+  engine/           game logic, no story content
+    types.ts          RoomDef, ObjectDef, TriggerDef, Action, Condition, …
+    store.ts          Zustand store: game phase, saved state, UI overlays
+    actions.ts        runs actions and evaluates conditions
+    narration.ts      subtitle and audio queue
+    walls.ts          builds walls around a room's areas, with openings where areas touch
+    layout.ts         places content written in local coordinates (used for the wings)
+    collision.ts      player circle against walls and object footprints
+  scene/            React Three Fiber components (room, player, objects, inspect view)
+  ui/               HUD, menus, info panel
+public/
+  audio/            narrator voice files, <line id>.mp3
+  models/           .glb / .gltf models
+  videos/           videos played by TVs (the demo TV uses videos/tv.mp4)
+```
+
+### Adding content
+
+- **Exhibit in a wing:** open the wing's file and add to `exhibits` (pedestal exhibits) or `objects` (anything else). Positions are in wing coordinates: the entrance is at z = 0, the wing runs to z = −12, the left wall is x = −5 and the right wall x = +5. The wing is placed and turned into the hall automatically.
+  - An entry in `exhibits` is `{ id, name, at: [x, z], item, plaque: { title, subtitle, text }, inspect, voiceOver?, interact?, pedestal? }`: an item on a pedestal with a readable plaque. With `voiceOver: '<line id>'`, the line plays the first time the player comes within 1.3 m, and *Écouter* on the item replays it. Keep plaque titles to two short lines.
+  - `wallPainting({ id, name, wall: 'left' | 'right' | 'end', along, size, label, inspect })` hangs a labelled painting.
+  - Object ids must be unique across the whole hall; prefix them with the wing (`comm_`, `med_`, `know_`, `space_`).
+- **New wing or area:** a room is a list of non-overlapping rectangles (`areas`). Walls are built around them automatically, open where two areas touch. A wing is added with `buildSection({ … placement: { origin, turn } })` and listed in `rooms/museum/index.ts`.
+- **Sign:** `shape: { kind: 'sign', size: [w, h], text, subtitle?, font?: 'serif' | 'sans' | 'chalk' }`. Text shrinks to fit on one line.
+- **Narrator line:** add an entry to `content/narration.ts`, then use it with `{ type: 'narrate', line: '<id>' }`.
+- **Voice:** drop `public/audio/<id>.mp3`; it is picked up automatically. The exhibit voice-overs are `vo_mrna`, `vo_hpv`, `vo_gene`, `vo_videocall`, `vo_messaging`, `vo_caption`, `vo_ereader`, `vo_languages`, `vo_ai_tutor`, `vo_blackhole`, `vo_rocket` and `vo_webb`. The voice direction for each tone is at the top of `content/narration.ts`.
+- **Object:** add an `ObjectDef` to the room's `objects`. Give it `interact` and/or `inspect` to make it interactive, `collider` to make it block movement, `visibleWhen` to show it conditionally, and `states` to give it other poses (an open door, for example).
+- **Trigger zone:** add a floor rectangle to `triggers` with the actions it runs. It fires once by default.
+- **Model:** use `shape: { kind: 'model', src: 'models/<file>.glb' }`.
+- **Painting image:** use `shape: { kind: 'painting', size: [w, h], image: '<path in public>' }`.
+- **Wall label:** add `label: { title, artist?, year?, side? }` to a painting shape. It hangs beside the frame, on the right by default.
+- **Pedestal with plaque:** `shape: { kind: 'pedestal', size: [width, height], plaque: { title, subtitle? } }`. The object's position is the floor under it. Put the full plaque text in an `interact` with a `showPanel` action, and set the object on top at `y = height`.
+- **Old TV:** `shape: { kind: 'tv', video: 'videos/<file>.mp4', on: [<conditions>], volume? }`. The TV is on while the conditions hold, usually a flag toggled by its `interact`. Use `labelWhen` on the interact to switch between *Allumer* and *Éteindre*. Put the video in `public/videos/`.
+- **Interact label that changes:** `interact.labelWhen: [{ when: [<conditions>], label: '…' }]`; the first matching entry replaces `label`.
+
+## Milestones
+
+### Done
+
+| # | Milestone | Date | Notes |
+|---|---|---|---|
+| M0 | Plan and requirements | 2026-12-03 | World type, controls, narration, interactions, inspection, scope and assets agreed. |
+| M1 | Engine and one demo room | 2026-12-03 | Both control modes, collision, trigger zones, narration queue, actions and conditions, info panel, inventory, 3D inspection, start, pause and end screens, auto-save. A scripted browser playthrough passed 25 of 25 checks. |
+| M1.1 | Picture light | 2026-12-03 | Wall-mounted light and fixture above the main painting. |
+| M1.2 | New object types | 2026-12-03 | Painting wall labels, pedestal with plaque, old TV with video and 3D sound, interact labels that change with state. The demo room gained a third painting, a plaque on the statuette's pedestal and a TV. Browser test: video plays, pauses with the game and stops when switched off. |
+| M1.8 | Graphics quality setting | 2026-12-04 | *Qualité graphique* in the pause menu: *Basse* (default) or *Haute*, saved with the other settings. Low: base screen resolution, no anti-aliasing, 2 real spotlights instead of 4, no reflections, round shapes with half the segments. Presets are in `scene/quality.ts`, and switching recreates the 3D view. Measured with software rendering: 78 → 105 fps. Browser test: switching keeps the game running, is remembered after a reload, and the exhibit test still passes 37 of 37. |
+| M1.7 | Lighting performance | 2026-12-04 | M1.6 cost about two thirds of the frame rate: 26 real spotlights were computed for every pixel. Spotlights are now cheap. Each draws its fixture and a painted pool of light (a disc on the floor, or a scallop on the wall above a painting), and only the 4 nearest the player are real lights, fading in as you walk. Shadow maps are replaced by a soft painted shadow under each pedestal, paintings glow slightly, and the screen resolution is capped at 1.5×. Measured with software rendering at 1280×720: 33 → 78 fps. Exhibit browser test still 37 of 37. |
+| M1.6 | Gallery lighting | 2026-12-04 | Replaces the flat, even light of M1.5. A low base light; a warm ceiling spotlight with soft shadows on every exhibit; picture lights on paintings and the blackboard; downlights in the atrium; dimmer coloured wing lights hung lower; a faint reflection environment for metal and glass. New `spot` light type with a visible fixture. Spotlights are added automatically for exhibits and wall pieces. Shadows are drawn only after loading and after a flag changes, since nothing moves, so they cost nothing per frame. Checked with screenshots of the atrium and every wing. |
+| M1.5 | Brighter hall | 2026-12-04 | Stronger ambient light, a new soft fill from above and below (`hemisphere` light type), and two coloured ceiling lights per wing instead of one, so the far ends are no longer dark. Checked with screenshots of the atrium and every wing. |
+| M1.4 | Inventions in the wings | 2026-12-04 | Twelve inventions from the script *Inventions That Changed Our Lives* replace the placeholder exhibits, three per wing, with French plaques and voice-overs. Each has a prop built from primitives. Its voice-over plays the first time you approach it and can be replayed with *Écouter*. The decor, paintings and TV stay. Narrator lines no longer queue twice. Cylinders can now have a set number of sides (the Webb telescope's hexagonal mirrors). Browser test: 37 of 37 checks, covering approach, replay and plaque for every exhibit. |
+| M1.3 | Museum hall | 2026-12-03 | The demo room is replaced by an atrium with four wings (Communication, Médecine, Savoir & éducation, Espace). Rooms are now built from several areas, and wings are written in their own coordinates. Each wing has its own colour and light, an entrance sign, entry narration, an on-screen section name and 3–6 placeholder exhibits. The old key, door, lamp and ending were removed, and saves from the old room are discarded. Browser test: walls and openings, walking between areas, entry narration once per wing. |
+
+### In progress
+
+None.
+
+### Backlog
+
+New milestones are added here as they come up, then moved to **Done** when finished.
+
+| # | Milestone | Depends on | Scope |
+|---|---|---|---|
+| M2 | Real story | The story, from the project owner | The exhibits are done (M1.4). Still to replace: the atrium script, the wing entrance lines, the paintings and the atrium plaque. Then add goals and an ending. |
+| M3 | Voice and video files | M2 and the files | Add the narrator voice files and the TV video(s); check timing and volume in the game, including how the TV sound and the narrator mix. |
+| M4 | Several rooms | M2 | A `goToRoom` action, doors that lead between rooms, the saved room restored on load. |
+| M5 | 3D models | Model files | Load the provided `.glb` models; add the hover highlight to models (only primitives have it today); size their colliders. |
+| M6 | Branching and endings | M2, M4 | Narrator reactions to obeying or disobeying, several endings, a record of endings reached. |
+| M7 | Sound and polish | — | Ambient sound and sound effects, transitions between rooms, loading screen. |
+| M8 | Performance and release | — | Split the bundle (currently about 1.27 MB, 350 kB gzipped) and deploy a public build. |
+
+## Known limitations
+
+- Only one room is loaded at a time and no action moves the player between rooms yet (M4). The four wings are areas of the same room, so this only matters for separate rooms.
+- The visit has no goal or ending yet: the old key-and-door puzzle was removed with the demo room. The `end` action and end screen still work.
+- All areas share one ceiling height, and walls between areas are open for the full width of the narrower area (no doorways narrower than a wing).
+- Models do not get the hover highlight that primitive shapes do (M5).
+- Not yet tested in a real browser session: voice playback (no audio files yet), mouse look in keyboard mode, loading of models and image paintings, and how the TV sound actually sounds (automated tests confirmed the video plays and the audio starts, but nobody has listened to it).
+- The TV restarts its video where it paused, not from the start; the playback position is not saved between sessions.
+- The pause menu's volume slider controls only the narrator, not the TV.
+- Desktop only: no touch controls.
+- There are no real shadows: pedestals have a painted soft shadow and other objects have none. Only the 4 spotlights nearest the player light objects for real. Farther ones show only their painted pool, so an exhibit brightens a little as you approach it.
