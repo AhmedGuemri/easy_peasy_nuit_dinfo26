@@ -114,6 +114,15 @@ GUIDE_MOCK=1 npm run dev                                    # no key: canned ans
 
 `npm run dev` and `npm start` both answer `/api/guide`. Under `npm run dev:game` (the game alone) there is no `/api`, and the terminal says it is offline.
 
+### Deploying somewhere else (Cloudflare Workers, …)
+
+`dist/` from `npm run build:site` is a plain static site and can be served by any host (with Workers, as static assets). It is small: about 70 files and 19 MB, the largest a 3.2 MB landing film. Things to know:
+
+- **Kairo's voices need no key and no build step.** The mp3 files are committed in `public/audio/` and copied into `dist/museum/audio/`. Do not add the Deepgram key to the host, and do not run `npm run voices` in the deploy build: it only runs on a developer's machine, after lines change, and the new files are committed.
+- **Regenerated voice files keep their names** (`<line id>.mp3`). If you set cache headers (for example a Workers `_headers` file), do not give `/museum/audio/*` a long `max-age`, or players keep hearing an old version of a changed line. Cloudflare's default (revalidate with an ETag) is fine.
+- **Credit for the black hole photo.** The EHT image is CC BY 4.0: its credit is on the exhibit's plaque in the game (and under *Image credits* below). Keep it there on any public deployment. The paintings are public domain and need no credit.
+- **The guide (`/api/guide`) is a Firebase Cloud Function.** A static host does not run it: either port `functions/guide.js` to the host (on Workers, a route that calls `answer()`, with `GEMINI_API_KEY` as a Worker secret), or the guide chat says it is unavailable. The rest of the site does not need it.
+
 ## Features
 
 | Area | What it does |

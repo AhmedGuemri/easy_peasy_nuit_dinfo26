@@ -25,7 +25,7 @@ export const space = buildSection({
       plaque: {
         title: 'Première image d’un trou noir',
         subtitle: '2019 · à 55 millions d’années-lumière',
-        text: 'En 2019, un réseau de télescopes répartis sur toute la planète, travaillant ensemble comme un seul télescope de la taille de la Terre, a capturé la première image d’un trou noir, situé à 55 millions d’années-lumière.',
+        text: 'En 2019, un réseau de télescopes répartis sur toute la planète, travaillant ensemble comme un seul télescope de la taille de la Terre, a capturé la première image d’un trou noir, situé à 55 millions d’années-lumière. Image : collaboration Event Horizon Telescope (EHT), licence CC BY 4.0.',
       },
       voiceOver: 'vo_blackhole',
       inspect: 'Un anneau de lumière autour d’une ombre. Au centre, rien ne revient.',
