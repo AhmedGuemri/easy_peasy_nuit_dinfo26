@@ -52,6 +52,9 @@ export function runActions(actions: Action[]) {
       case 'end':
         afterNarration(() => useGame.getState().end());
         break;
+      case 'goToRoom':
+        s.goToRoom(action.room, action.entry);
+        break;
       case 'if':
         runActions(check(action.when) ? action.then : (action.else ?? []));
         break;

@@ -193,6 +193,8 @@ export interface SectionSpec {
   objects: ObjectDef[];
   /** Extra lights, in wing coordinates. */
   lights?: LightDef[];
+  /** Extra trigger zones, in wing coordinates. */
+  triggers?: TriggerDef[];
 }
 
 export interface BuiltSection {
@@ -243,6 +245,6 @@ export function buildSection(spec: SectionSpec): BuiltSection {
     },
     objects: [...entrance, ...exhibits.flatMap(exhibit), ...spec.objects].map((o) => placeObject(o, spec.placement)),
     lights: lights.map((l) => placeLight(l, spec.placement)),
-    triggers: exhibits.flatMap((e) => voiceOverZone(e) ?? []).map((t) => placeTrigger(t, spec.placement)),
+    triggers: [...exhibits.flatMap((e) => voiceOverZone(e) ?? []), ...(spec.triggers ?? [])].map((t) => placeTrigger(t, spec.placement)),
   };
 }

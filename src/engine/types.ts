@@ -30,6 +30,8 @@ export type Action =
   | { type: 'interrogate'; desk: string }
   /** End the game once the narrator has finished speaking. */
   | { type: 'end' }
+  /** Move the player to another room, at one of its `entries` (default: its spawn). Narration keeps playing. */
+  | { type: 'goToRoom'; room: string; entry?: string }
   | { type: 'if'; when: Condition[]; then: Action[]; else?: Action[] };
 
 export interface PanelDef {
@@ -38,6 +40,8 @@ export interface PanelDef {
   text: string;
   /** Optional image path, relative to /public. */
   image?: string;
+  /** Opens the museum's Gemini terminal (ui/Terminal.tsx) instead of a text panel. */
+  terminal?: boolean;
 }
 
 /* ---------- Shapes ---------- */
@@ -61,7 +65,7 @@ export type ShapeDef =
   | ({ kind: 'rock'; radius: number } & Surface)
   /**
    * Flat panel with centred text, facing +Z (section titles, blackboards…).
-   * `font`: 'serif' (default), 'sans' or 'chalk'. `glow` lifts it out of dim light (default 0.3).
+   * `font`: 'serif' (default), 'sans', 'chalk' or 'tech' (squared, futuristic). `glow` lifts it out of dim light (default 0.3).
    */
   | {
       kind: 'sign';
@@ -71,7 +75,7 @@ export type ShapeDef =
       background?: string;
       color?: string;
       frame?: string;
-      font?: 'serif' | 'sans' | 'chalk';
+      font?: 'serif' | 'sans' | 'chalk' | 'tech';
       glow?: number;
     }
   /** Flat framed picture facing +Z. Uses `image` if given, otherwise generated abstract art. */
@@ -88,8 +92,82 @@ export type ShapeDef =
    */
   | { kind: 'tv'; video?: string; on?: Condition[]; volume?: number }
   /** A .glb/.gltf file path, relative to /public (e.g. "models/vase.glb"). */
-  | { kind: 'model'; src: string; scale?: number }
-  | { kind: 'group'; parts: { shape: ShapeDef; position?: Vec3; rotation?: Vec3 }[] };
+  /** `buzz`: hovers like an insect. `wingRoot`: in a hologram, the mesh above this model-space height beats like wings. */
+  | { kind: 'model'; src: string; scale?: number; buzz?: boolean; wingRoot?: number }
+  | { kind: 'group'; parts: { shape: ShapeDef; position?: Vec3; rotation?: Vec3 }[] }
+  /* ----- Futuristic shapes ----- */
+  /** Glowing bar (light strip). `size` is [x, y, z], centred on the origin. */
+  | { kind: 'neon'; size: Vec3; color: string; states?: GlowState[] }
+  /**
+   * Hologram: `content` floats, turns and glows in one colour above an emitter base.
+   * Origin on the floor. `lift` is the height of the content (default 1.25); `base: false` hides the emitter.
+   */
+  | {
+      kind: 'hologram';
+      content: ShapeDef;
+      color: string;
+      states?: GlowState[];
+      base?: boolean;
+      lift?: number;
+      spin?: number;
+      bob?: boolean;
+      /** Small plaque on the front of the stand (e.g. the year and a short name). */
+      plaque?: { title: string; subtitle?: string };
+    }
+  /**
+   * A picture (path under /public) standing in the scene, facing +Z, centred on its origin. `size` is [w, h].
+   * `cutout` removes a plain or blurry background around the subject (colour tolerance, about 8).
+   * `clear`: points inside the picture, [x, y] as fractions of its size, where enclosed background starts too.
+   * `billboard` keeps it turned towards the player. Inside a hologram it keeps its own colours.
+   */
+  | { kind: 'image'; src: string; size: Vec2; cutout?: number; clear?: Vec2[]; billboard?: boolean }
+  /** Floating glass display facing +Z, centred on the origin: header, big year, title and text. */
+  | { kind: 'screen'; size: Vec2; accent: string; header?: string; year?: string; title: string; text?: string; states?: ScreenState[] }
+  /** Animated heart monitor trace facing +Z, centred on the origin. */
+  | { kind: 'ecg'; size: Vec2; color: string; bpm: number; label?: string; states?: EcgState[] }
+  /**
+   * Pain wristband: its display shows a pain level from 0 (green) to 1 (red).
+   * The first matching `levels` entry wins, then `level`; with `demo` it cycles through the scale.
+   */
+  | { kind: 'wristband'; scale?: number; level?: number; levels?: { when: Condition[]; level: number }[]; demo?: boolean }
+  /**
+   * Animated cloud of tiny flying mosquitoes, centred on the origin. With `model` (a .glb path under
+   * /public) each one is a copy of that model, `modelScale` times its size, turned by `modelRotation`
+   * so that it faces +Z.
+   */
+  | { kind: 'swarm'; count?: number; radius?: number; model?: string; modelScale?: number; modelRotation?: Vec3; wingRoot?: number }
+  /** Glowing wall timeline facing +Z, centred on the origin. Years run left to right from `from` to `to`. */
+  | { kind: 'timeline'; size: Vec2; from: number; to: number; color: string; events: { year: number; title: string }[]; now?: number; tick?: number }
+  /**
+   * Sci-fi doorway standing on the floor, facing +Z, with a shimmering field and an optional sign above.
+   * `theme: 'light'` gives it white pillars and a white sign, for bright rooms.
+   */
+  | { kind: 'portal'; size?: Vec2; color: string; label?: string; sublabel?: string; theme?: 'dark' | 'light' };
+
+/** Colour override for glowing things; `flicker` makes it stutter (alarm, failing light). */
+export interface GlowState {
+  when: Condition[];
+  color?: string;
+  flicker?: boolean;
+}
+
+export interface ScreenState {
+  when: Condition[];
+  accent?: string;
+  header?: string;
+  year?: string;
+  title?: string;
+  text?: string;
+  flicker?: boolean;
+}
+
+export interface EcgState {
+  when: Condition[];
+  color?: string;
+  bpm?: number;
+  label?: string;
+}
+
 
 /** Museum label hung beside a painting. */
 export interface WallLabelDef {
@@ -155,7 +233,10 @@ export interface LightDef {
   /** Spot lights only: softness of the cone's edge, 0–1 (default 0.6). */
   penumbra?: number;
   intensity: number;
+  /** Light exists only while these hold (it stays mounted at intensity 0 otherwise). */
   when?: Condition[];
+  /** Overrides: the first state whose conditions hold sets colour/intensity, and may flicker. */
+  states?: { when: Condition[]; color?: string; intensity?: number; flicker?: boolean }[];
 }
 
 /**
@@ -175,6 +256,10 @@ export interface AreaDef {
   ceiling?: string;
   /** Starry ceiling. */
   stars?: boolean;
+  /** Glowing grid lines on the floor, in this colour (futuristic rooms). */
+  grid?: string;
+  /** Neon strips along the foot and top of every wall of this area (replaces the skirting board). */
+  trim?: { color: string; states?: GlowState[] };
   /** Runs the first time the player enters the area. */
   onEnter?: Action[];
 }
@@ -187,6 +272,8 @@ export interface RoomDef {
   ceiling: string;
   areas: AreaDef[];
   spawn: { position: Vec2; yaw: number };
+  /** Named arrival points used by `goToRoom` (e.g. in front of the door you came through). */
+  entries?: Record<string, { position: Vec2; yaw: number }>;
   lights: LightDef[];
   objects: ObjectDef[];
   triggers: TriggerDef[];

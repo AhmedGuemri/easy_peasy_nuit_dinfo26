@@ -45,8 +45,26 @@ input:focus-visible {
   animation: rise 0.35s ease-out both;
 }
 
+/* Changing room: black, then the new room appears. */
+@keyframes room-fade {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.room-fade {
+  animation: room-fade 1.7s ease-in forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rise {
     animation: none;
+  }
+  .room-fade {
+    animation-duration: 0.4s;
   }
 }

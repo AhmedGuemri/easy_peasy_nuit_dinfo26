@@ -1,9 +1,10 @@
 // Builds the whole website into dist/ for Firebase Hosting:
 //   dist/                 landing page and 404 (copied as-is from landing/)
 //   dist/museum/          the game at the repo root, built by Vite with base /museum/
-//   dist/future/          the Musée du Futur in future/, built by Vite with base /future/
-// Neither game's own files or vite.config.ts are changed: the base path and
-// output folder are passed on the command line.
+//   dist/future/          a redirect (from landing/future/) to /museum/?salle=futur: the
+//                         Musée du Futur is a room of the game, behind the Médecine wing's door
+// The game's vite.config.ts is not changed: the base path and output folder are
+// passed on the command line.
 import { spawnSync } from 'node:child_process';
 import { cpSync, rmSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -27,6 +28,5 @@ const buildGame = (dir, base, outDir) => {
 
 rmSync(dist, { recursive: true, force: true });
 buildGame(root, '/museum/', join(dist, 'museum'));
-buildGame(join(root, 'future'), '/future/', join(dist, 'future'));
 cpSync(join(root, 'landing'), dist, { recursive: true });
-console.log('\nSite built in dist/: landing at /, museum at /museum/, Musée du Futur at /future/.');
+console.log('\nSite built in dist/: landing at /, museum at /museum/, Musée du Futur at /museum/?salle=futur (and /future/).');

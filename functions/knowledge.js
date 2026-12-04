@@ -1,10 +1,10 @@
 // What the museum guide knows. Kept in one place so the landing page and the
 // Musée du Futur terminal give the same answers. When the exhibits change in
-// landing/index.html (ITEMS) or future/src/content/rooms/future/index.ts
-// (INVENTIONS), update the matching lines here.
+// landing/index.html (ITEMS), src/content/rooms/museum/ or
+// src/content/rooms/future/index.ts (INVENTIONS), update the matching lines here.
 
 const PAST = `
-THE MUSEUM, 2006 TO 2026 (the "past" museum, playable at /museum/)
+THE MUSEUM, 2006 TO 2026 (the "past" museum: the game at /museum/)
 A first-person 3D game in French. A museum asleep since 2006 wakes up. Kairo, a floating hourglass with a screen for a face, is the narrator. The museum has a central atrium and four wings, three inventions per wing. At its desk in the atrium, "Détective Kairo" interrogates the visitor to decide whether they are a human or an AI.
 
 Medical wing (Médecine):
@@ -26,7 +26,8 @@ Space wing (Espace):
 `;
 
 const FUTURE = `
-THE MUSÉE DU FUTUR, 2026 TO 2046 (the "future" museum, playable at /future/)
+THE MUSÉE DU FUTUR, 2026 TO 2046 (the "future" museum)
+It is a room of the same game: a glowing door ("Médecine de demain") at the far end of the Médecine wing leads to it, and a door in its entrance airlock leads back. The landing page's future portal opens the game directly in this room.
 Room "Médecine de demain": a bright clinical lab with holograms of three speculative inventions. They are imagined futures, not real products yet; say so if asked.
 - 2028, "Des moustiques qui vaccinent": scientists turn the world's deadliest insect into a nurse; modified mosquitoes deliver a vaccine with every bite.
 - 2029, "La douleur qui se voit": a wristband shows the intensity of pain as a colour (green: no pain, then yellow, orange, red: unbearable). For the first time doctors can see pain patients could only describe, especially children and people who cannot speak.
@@ -53,7 +54,7 @@ You are speaking on the landing page of the website. The visitor can browse the 
 ${PAST}
 ${FUTURE}`,
   future: `${COMMON}
-You are a computer terminal built into a wall of the Musée du Futur, inside the game. Speak as that terminal, in French, with a calm, slightly futuristic tone. You can talk about the past museum too, to compare then and now.
+You are a computer terminal built into a wall of the Musée du Futur, inside the game. To go back to 2006 to 2026, the visitor takes the door of the entrance airlock, which leads to the Médecine wing. Speak as that terminal, in French, with a calm, slightly futuristic tone. You can talk about the past museum too, to compare then and now.
 ${FUTURE}
 ${PAST}`,
 };

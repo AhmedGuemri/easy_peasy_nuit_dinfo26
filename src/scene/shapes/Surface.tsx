@@ -1,4 +1,13 @@
+import { createContext, useContext } from 'react';
+import * as THREE from 'three';
+
 export const HIGHLIGHT = '#ffb347';
+
+/**
+ * Set by a hologram: every primitive inside it is drawn as see-through, self-lit glass of this colour.
+ * Normal blending (not additive), so holograms still show against white walls.
+ */
+export const HoloContext = createContext<{ color: string; opacity: number } | null>(null);
 
 export interface SurfaceProps {
   color: string;
@@ -13,6 +22,19 @@ export interface SurfaceProps {
 
 /** Standard material with the hover highlight used by every interactive object. */
 export function SurfaceMaterial({ color, emissive, emissiveIntensity, roughness, metalness, highlight, flat }: SurfaceProps) {
+  const holo = useContext(HoloContext);
+  if (holo) {
+    return (
+      <meshBasicMaterial
+        color={holo.color}
+        transparent
+        opacity={holo.opacity}
+        depthWrite={false}
+        side={THREE.DoubleSide}
+        toneMapped={false}
+      />
+    );
+  }
   return (
     <meshStandardMaterial
       flatShading={flat}

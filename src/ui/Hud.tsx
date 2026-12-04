@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { findObject, getRoom, items, narrationLines } from '../content';
 import { inspect, interactLabel, interactWith } from '../engine/actions';
 import { bubble, MOOD_COLOR } from '../engine/kairo';
@@ -151,7 +151,8 @@ function AreaIndicator() {
   const area = getRoom(roomId).areas.find((a) => a.id === areaId);
   if (!area) return null;
   return (
-    <div className="pointer-events-none absolute left-5 top-5 z-10">
+    // Dark backing so the label still reads against the white walls of the Musée du Futur.
+    <div className="pointer-events-none absolute left-4 top-4 z-10 rounded bg-ink/55 px-3 py-2 backdrop-blur-sm">
       <p className="text-[11px] uppercase tracking-[0.3em] text-dust">Vous êtes ici</p>
       <p key={area.id} className="rise mt-0.5 font-display text-2xl text-ivory drop-shadow">
         {area.name}
@@ -196,6 +197,27 @@ function Toast() {
   );
 }
 
+/** Brief fade through black with the room's name, whenever the player changes room. */
+function RoomFade() {
+  const roomId = useGame((s) => s.roomId);
+  const previous = useRef(roomId);
+  const [shown, setShown] = useState<string | null>(null);
+  useEffect(() => {
+    if (roomId === previous.current) return;
+    previous.current = roomId;
+    setShown(roomId);
+    const t = window.setTimeout(() => setShown(null), 1700);
+    return () => window.clearTimeout(t);
+  }, [roomId]);
+  if (!shown) return null;
+  return (
+    <div key={shown} className="room-fade pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center bg-ink">
+      <p className="text-xs uppercase tracking-[0.35em] text-brass">Vous entrez dans</p>
+      <p className="mt-2 font-display text-5xl italic text-ivory">{getRoom(shown).name}</p>
+    </div>
+  );
+}
+
 /** Keyboard mode needs the pointer; browsers only grant it on a click. */
 function LockHint() {
   return (
@@ -227,9 +249,10 @@ export function Hud() {
       <AreaIndicator />
       <Inventory />
       <Toast />
+      <RoomFade />
       <KairoBubble />
       {!overlay && (
-        <p className="pointer-events-none absolute bottom-3 left-4 z-10 flex items-center gap-2 text-xs text-ivory/60">
+        <p className="pointer-events-none absolute bottom-3 left-4 z-10 flex items-center gap-2 rounded bg-ink/45 px-2 py-1 text-xs text-ivory/75">
           <Key>Échap</Key> Pause
           {mode === 'click' && <span className="ml-3">Cliquer au sol pour avancer · Glisser pour regarder</span>}
         </p>

@@ -132,4 +132,63 @@ export const narrationLines: Record<string, NarrationLine> = {
     text: 'Vous avez levé les yeux vers les planètes. Elles ne vous ont pas rendu votre regard.',
     mood: 'sleepy',
   },
+
+  /* ----- Médecine : la porte lumineuse, puis le Musée du Futur (2026 – 2046) ----- */
+  future_door_near: {
+    text: 'Au fond de l’aile, une porte lumineuse. Rien, dans un musée du XIXe siècle, ne justifiait sa présence. Vous alliez évidemment la franchir.',
+    mood: 'suspicious',
+  },
+  futur_arrivee: {
+    text: 'Vous avez franchi la porte. De l’autre côté : le futur. Il sentait le désinfectant et l’électricité.',
+    mood: 'happy',
+  },
+  futur_alerte: {
+    text: 'Une alarme. Rouge, bien sûr : le futur n’a pas réinventé les alarmes. Quelque part, un patient attend un vaccin.',
+    mood: 'worried',
+  },
+  futur_galerie: {
+    text: 'Trois inventions, trois dates. Le futur était rangé par ordre chronologique. C’était bien la seule chose rangée ici.',
+  },
+  soins_entree: {
+    text: 'Un patient holographique, brûlant de fièvre. Son bracelet est rouge vif : il souffre beaucoup. Il lui faut un vaccin. Vous avez vu des moustiques, en passant.',
+    mood: 'worried',
+  },
+  capsule_prise: {
+    text: 'Vous avez pris une capsule de moustiques. Ils bourdonnent. Ils ont l’air très fiers de leur nouveau métier.',
+    mood: 'happy',
+  },
+  essaim_bourdonne: {
+    text: 'L’essaim bourdonne. Pour la première fois de l’histoire, ce bruit avait quelque chose de rassurant.',
+  },
+  patient_sans_vaccin: {
+    text: 'Vous lui avez pris le pouls. Il est très rapide. Votre compassion est notée. Un vaccin serait plus efficace.',
+    mood: 'suspicious',
+  },
+  patient_gueri: {
+    text: 'Vous avez ouvert la capsule. Les moustiques ont piqué, une fois chacun, avec un grand professionnalisme. Le bracelet du patient passa du rouge au vert.',
+    mood: 'happy',
+  },
+  musee_restaure: {
+    text: 'Et, comme par magie (en réalité, par script), les alarmes se turent. Le musée du futur était réparé. Par vous. Et par des moustiques.',
+    mood: 'happy',
+  },
+  patient_merci: {
+    text: 'Le patient vous remercie. Il remercie aussi les moustiques, ce qui, admettez-le, est une première.',
+    mood: 'happy',
+  },
+  bracelet_essai: {
+    text: 'Vous avez mis le bracelet. Il est vert : aucune douleur. Le narrateur, lui, aurait parié sur un léger jaune.',
+    mood: 'suspicious',
+  },
+  bracelet_retire: {
+    text: 'Vous avez retiré le bracelet. Votre douleur redevient une affaire privée.',
+  },
+  pilule_avalee: {
+    text: 'Vous avez avalé la pilule. Trente minutes de course, sans faire un pas. Votre cœur s’emballe. Vos jambes, elles, n’ont rien remarqué.',
+    mood: 'worried',
+  },
+  pilule_deja: {
+    text: 'Une seule par visite. Les médecins recommandent tout de même la marche. Pour la vue.',
+    mood: 'suspicious',
+  },
 };

@@ -1,13 +1,22 @@
-import { useGLTF, useTexture } from '@react-three/drei';
+import { useTexture } from '@react-three/drei';
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import type { ShapeDef } from '../engine/types';
 import { segments, useQuality } from './quality';
+import { NeonMaterial, useMatch } from './shapes/glow';
+import { HoloImage } from './shapes/HoloImage';
+import { Hologram } from './shapes/Hologram';
+import { Model } from './shapes/Model';
 import { OldTv } from './shapes/OldTv';
 import { Pedestal } from './shapes/Pedestal';
+import { Portal } from './shapes/Portal';
+import { Ecg, Screen } from './shapes/Screen';
 import { Sign } from './shapes/Sign';
 import { HIGHLIGHT, SurfaceMaterial } from './shapes/Surface';
+import { Swarm } from './shapes/Swarm';
+import { Timeline } from './shapes/Timeline';
 import { WallLabel } from './shapes/WallLabel';
+import { Wristband } from './shapes/Wristband';
 
 const FRAME = 0.07;
 /** Paintings glow a little, as if under their picture light even when it is not a real light. */
@@ -94,10 +103,15 @@ function Painting({ shape, highlight }: { shape: Extract<ShapeDef, { kind: 'pain
   );
 }
 
-function Model({ src, scale }: { src: string; scale?: number }) {
-  const { scene } = useGLTF(import.meta.env.BASE_URL + src);
-  const clone = useMemo(() => scene.clone(true), [scene]);
-  return <primitive object={clone} scale={scale ?? 1} />;
+function Neon({ shape }: { shape: Extract<ShapeDef, { kind: 'neon' }> }) {
+  const state = useMatch(shape.states);
+  const seed = useMemo(() => Math.random() * 100, []);
+  return (
+    <mesh>
+      <boxGeometry args={shape.size} />
+      <NeonMaterial color={state?.color ?? shape.color} flicker={state?.flicker} seed={seed} />
+    </mesh>
+  );
 }
 
 /** Renders a ShapeDef. Wrap in <Suspense> because images and models load asynchronously. */
@@ -148,7 +162,25 @@ export function ShapeView({ shape, highlight }: { shape: ShapeDef; highlight?: b
     case 'tv':
       return <OldTv shape={shape} highlight={highlight} />;
     case 'model':
-      return <Model src={shape.src} scale={shape.scale} />;
+      return <Model src={shape.src} scale={shape.scale} buzz={shape.buzz} wingRoot={shape.wingRoot} />;
+    case 'neon':
+      return <Neon shape={shape} />;
+    case 'hologram':
+      return <Hologram shape={shape} highlight={highlight} />;
+    case 'screen':
+      return <Screen shape={shape} />;
+    case 'ecg':
+      return <Ecg shape={shape} />;
+    case 'wristband':
+      return <Wristband shape={shape} highlight={highlight} />;
+    case 'swarm':
+      return <Swarm shape={shape} />;
+    case 'timeline':
+      return <Timeline shape={shape} />;
+    case 'portal':
+      return <Portal shape={shape} highlight={highlight} />;
+    case 'image':
+      return <HoloImage shape={shape} highlight={highlight} />;
     case 'group':
       return (
         <group>

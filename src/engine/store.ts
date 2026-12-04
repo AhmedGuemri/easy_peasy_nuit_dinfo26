@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { startRoomId } from '../content';
+import { getRoom, startRoomId } from '../content';
 import type { KairoMood } from './kairo';
 import { clearNarration, pauseNarration, resumeNarration, setNarrationVolume } from './narration';
 import { placeAtSpawn, player, type Pose } from './player';
@@ -65,6 +65,8 @@ export interface GameState {
   closeInspect: () => void;
   openInterrogation: (desk: string) => void;
   closeInterrogation: () => void;
+  /** Move to another room, at one of its entries. The queued narration keeps playing. */
+  goToRoom: (roomId: string, entry?: string) => void;
 }
 
 const overlaysClosed = {
@@ -189,6 +191,12 @@ export const useGame = create<GameState>()(
           set({ interrogation: null, kairoMood: null });
           if (get().phase === 'playing') resumeNarration();
           syncLock();
+        },
+        goToRoom: (roomId, entry) => {
+          const room = getRoom(roomId);
+          placeAtSpawn(room.id, entry);
+          // Save the new position at once, so a reload never puts the old pose in the new room.
+          set({ roomId: room.id, areaId: null, menu: null, moveTarget: null, hovered: null, pose: { ...player } });
         },
       };
     },
