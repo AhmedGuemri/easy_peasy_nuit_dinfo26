@@ -4,12 +4,15 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/serve-site.mjs --dev --open",
+    "start": "node scripts/build-site.mjs && node scripts/serve-site.mjs --open",
+    "dev:game": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "build:site": "node scripts/build-site.mjs",
-    "serve:site": "node scripts/serve-site.mjs"
+    "serve:site": "node scripts/serve-site.mjs",
+    "postinstall": "npm ci --prefix functions --no-audit --no-fund"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
