@@ -65,7 +65,7 @@ Deploy: put the Firebase project ID in `.firebaserc` (or run `firebase use --add
 
 ### Museum guide (Gemini Flash)
 
-*Demander au musée* on the landing page and the *Terminal du musée* in the east wall of the Musée du Futur (between 2029 and 2040) are a chat with Gemini (`gemini-3.8-flash`, or `GEMINI_MODEL`). Both call `/api/guide`, a Firebase Cloud Function in `functions/`, so the API key never reaches the browser. What the guide knows (both museums, the 15 inventions, the future room's quest) and how it answers (in French by default, short, on topic) is in `functions/knowledge.js`: update it when exhibits change.
+*Demander au musée* on the landing page and the *Terminal du musée* in the east wall of the Musée du Futur (between 2029 and 2040) are a chat with Gemini (`gemini-3.8-flash`, or `GEMINI_MODEL`). When that model is overloaded or takes more than 9 s, the guide falls back to `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite` (`GEMINI_FALLBACKS`), and always answers within 25 s. Both call `/api/guide`, a Firebase Cloud Function in `functions/`, so the API key never reaches the browser. What the guide knows (both museums, the 15 inventions, the future room's quest) and how it answers (in French by default, short, on topic) is in `functions/knowledge.js`: update it when exhibits change.
 
 ```bash
 cd functions && npm install && cd ..
