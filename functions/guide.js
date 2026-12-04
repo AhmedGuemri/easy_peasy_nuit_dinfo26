@@ -4,6 +4,18 @@ import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { CONTEXTS } from './knowledge.js';
 
 export const MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+/**
+ * Tried in order when the model before is overloaded, rate-limited or too slow: popular models
+ * often answer "high demand", or hang, for a while. The lite models answer in a second or two.
+ */
+const FALLBACKS = (process.env.GEMINI_FALLBACKS ?? 'gemini-3.5-flash-lite,gemini-3.1-flash-lite')
+  .split(',')
+  .map((m) => m.trim())
+  .filter((m) => m && m !== MODEL);
+const RETRYABLE = new Set([429, 500, 503, 504]);
+/** Time allowed to each model, then to the whole answer: the page gives up after 30 s. */
+const MODEL_MS = 9_000;
+const TOTAL_MS = 25_000;
 
 const MAX_TURNS = 20;
 const MAX_CHARS = 1000;
@@ -56,22 +68,36 @@ export async function answer(body, { apiKey, ip = 'local' } = {}) {
   const req = parseRequest(body);
   if (req.error) return { status: 400, body: { error: req.error } };
   client ??= new GoogleGenAI({ apiKey });
-  try {
-    const res = await client.models.generateContent({
-      model: MODEL,
-      contents: req.contents,
-      config: {
-        systemInstruction: req.system,
-        maxOutputTokens: 700,
-        temperature: 0.7,
-        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-      },
-    });
-    const text = (res.text || '').trim();
-    if (!text) return { status: 502, body: { error: 'Le guide n’a rien trouvé à dire. Reformulez votre question.' } };
-    return { status: 200, body: { text } };
-  } catch (err) {
-    console.error('Gemini error:', err?.status, err?.message);
-    return { status: 502, body: { error: 'Le guide est indisponible pour le moment.' } };
+  let last = null;
+  const started = Date.now();
+  for (const model of [MODEL, ...FALLBACKS]) {
+    const left = TOTAL_MS - (Date.now() - started);
+    if (left < 2_000) break;
+    try {
+      const res = await client.models.generateContent({
+        model,
+        contents: req.contents,
+        config: {
+          systemInstruction: req.system,
+          maxOutputTokens: 700,
+          temperature: 0.7,
+          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+          abortSignal: AbortSignal.timeout(Math.min(MODEL_MS, left)),
+        },
+      });
+      const text = (res.text || '').trim();
+      if (!text) return { status: 502, body: { error: 'Le guide n’a rien trouvé à dire. Reformulez votre question.' } };
+      return { status: 200, body: { text } };
+    } catch (err) {
+      const timedOut = err?.name === 'AbortError' || err?.name === 'TimeoutError';
+      last = timedOut ? { status: 504 } : err;
+      console.error(`Gemini error (${model}):`, timedOut ? 'too slow, next model' : `${err?.status} ${String(err?.message ?? '').slice(0, 200)}`);
+      if (!RETRYABLE.has(last?.status)) break;
+    }
   }
+  const busy = RETRYABLE.has(last?.status);
+  return {
+    status: busy ? 503 : 502,
+    body: { error: busy ? 'Le guide est très sollicité en ce moment. Réessayez dans un instant.' : 'Le guide est indisponible pour le moment.' },
+  };
 }
