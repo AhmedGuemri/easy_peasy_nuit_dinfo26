@@ -2,7 +2,7 @@ import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import type { ShapeDef } from '../../engine/types';
-import { NeonMaterial } from './glow';
+import { NeonMaterial, useMatch } from './glow';
 import { Sign } from './Sign';
 import { SurfaceMaterial } from './Surface';
 
@@ -41,7 +41,10 @@ function useFieldTexture(color: string) {
 /** Sci-fi doorway on the floor, facing +Z: dark pillars with neon edges, a shimmering field, a sign above. */
 export function Portal({ shape, highlight }: { shape: PortalShape; highlight?: boolean }) {
   const [w, h] = shape.size ?? [1.8, 2.8];
-  const field = useFieldTexture(shape.color);
+  const state = useMatch(shape.states);
+  const color = state?.color ?? shape.color;
+  const sublabel = state?.sublabel ?? shape.sublabel;
+  const field = useFieldTexture(color);
   const fieldMaterial = useRef<THREE.MeshBasicMaterial>(null);
   const P = 0.2; // pillar width
   const light = shape.theme === 'light';
@@ -65,7 +68,7 @@ export function Portal({ shape, highlight }: { shape: PortalShape; highlight?: b
           </mesh>
           <mesh position={[side * (w / 2 + 0.012), h / 2, 0.08]}>
             <boxGeometry args={[0.024, h, 0.03]} />
-            <NeonMaterial color={shape.color} />
+            <NeonMaterial color={color} />
           </mesh>
         </group>
       ))}
@@ -75,11 +78,11 @@ export function Portal({ shape, highlight }: { shape: PortalShape; highlight?: b
       </mesh>
       <mesh position={[0, h - 0.012, 0.08]}>
         <boxGeometry args={[w, 0.024, 0.03]} />
-        <NeonMaterial color={shape.color} />
+        <NeonMaterial color={color} />
       </mesh>
       <mesh position={[0, 0.012, 0.08]}>
         <boxGeometry args={[w, 0.024, 0.03]} />
-        <NeonMaterial color={shape.color} />
+        <NeonMaterial color={color} />
       </mesh>
 
       {/* Energy field */}
@@ -102,11 +105,11 @@ export function Portal({ shape, highlight }: { shape: PortalShape; highlight?: b
           <Sign
             shape={{
               kind: 'sign',
-              size: [w + P * 2 + 0.6, shape.sublabel ? 0.6 : 0.45],
+              size: [w + P * 2 + 0.6, sublabel ? 0.6 : 0.45],
               text: shape.label,
-              subtitle: shape.sublabel,
+              subtitle: sublabel,
               background: light ? '#ffffff' : '#05070d',
-              color: shape.color,
+              color,
               frame: light ? '#cfd8df' : '#121826',
               font: 'tech',
               glow: light ? 0.55 : 1,

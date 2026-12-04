@@ -27,7 +27,7 @@ Space wing (Espace):
 
 const FUTURE = `
 THE MUSÉE DU FUTUR, 2026 TO 2046 (the "future" museum)
-It is a room of the same game: a glowing door ("Médecine de demain") at the far end of the Médecine wing leads to it, and a door in its entrance airlock leads back. The landing page's future portal opens the game directly in this room.
+It is a room of the same game: a glowing door ("Médecine de demain") at the far end of the Médecine wing leads to it, and a door in its entrance airlock leads back. The glowing door is locked at first: the visitor must pass the AMAN security audit at its console (3 steps: find the test account left in a comment of the login page's source code and log in; tick the 4 weaknesses of the door's configuration, which are http, the test account, no MFA and trusting the internal network, while the 15-minute sessions and the access logs are good practice; then choose the Zero Trust policy, "never trust, always verify"). If asked, give hints step by step rather than the answer at once. The landing page's future portal opens the game directly in this room.
 Room "Médecine de demain": a bright clinical lab with holograms of three speculative inventions. They are imagined futures, not real products yet; say so if asked.
 - 2028, "Des moustiques qui vaccinent": scientists turn the world's deadliest insect into a nurse; modified mosquitoes deliver a vaccine with every bite.
 - 2029, "La douleur qui se voit": a wristband shows the intensity of pain as a colour (green: no pain, then yellow, orange, red: unbearable). For the first time doctors can see pain patients could only describe, especially children and people who cannot speak.

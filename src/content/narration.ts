@@ -138,6 +138,14 @@ export const narrationLines: Record<string, NarrationLine> = {
     text: 'Au fond de l’aile, une porte lumineuse. Rien, dans un musée du XIXe siècle, ne justifiait sa présence. Vous alliez évidemment la franchir.',
     mood: 'suspicious',
   },
+  porte_verrouillee: {
+    text: 'La porte refusa de s’ouvrir. Une console clignotait à côté : « Audit de sécurité requis ». Même le futur avait des mots de passe.',
+    mood: 'suspicious',
+  },
+  porte_audit_ouverte: {
+    text: 'Faille trouvée, prouvée, corrigée. La porte s’ouvrit avec un petit bip satisfait. Le futur, désormais, vérifiait tout le monde. Même vous.',
+    mood: 'happy',
+  },
   futur_arrivee: {
     text: 'Vous avez franchi la porte. De l’autre côté : le futur. Il sentait le désinfectant et l’électricité.',
     mood: 'happy',

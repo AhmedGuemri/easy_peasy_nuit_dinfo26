@@ -42,6 +42,8 @@ export interface PanelDef {
   image?: string;
   /** Opens the museum's Gemini terminal (ui/Terminal.tsx) instead of a text panel. */
   terminal?: boolean;
+  /** Opens the AMAN security audit that unlocks the door to the Musée du Futur (ui/Gate.tsx). */
+  gate?: boolean;
 }
 
 /* ---------- Shapes ---------- */
@@ -141,8 +143,17 @@ export type ShapeDef =
   /**
    * Sci-fi doorway standing on the floor, facing +Z, with a shimmering field and an optional sign above.
    * `theme: 'light'` gives it white pillars and a white sign, for bright rooms.
+   * `states`: overrides (e.g. a red, locked door); the first whose conditions hold wins.
    */
-  | { kind: 'portal'; size?: Vec2; color: string; label?: string; sublabel?: string; theme?: 'dark' | 'light' };
+  | {
+      kind: 'portal';
+      size?: Vec2;
+      color: string;
+      label?: string;
+      sublabel?: string;
+      theme?: 'dark' | 'light';
+      states?: { when: Condition[]; color?: string; sublabel?: string }[];
+    };
 
 /** Colour override for glowing things; `flicker` makes it stutter (alarm, failing light). */
 export interface GlowState {

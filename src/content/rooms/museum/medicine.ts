@@ -4,6 +4,10 @@ import { buildSection, wallPainting, WING_DEPTH } from './section';
 
 const PLACEMENT: Placement = { origin: [7, 0], turn: 3 };
 
+/** Set by the AMAN security audit (ui/Gate.tsx) once the door to the Musée du Futur is open. */
+export const GATE_FLAG = 'porte_futur_ouverte';
+const DOOR_LOCKED = { type: 'flag', flag: GATE_FLAG, equals: false } as const;
+
 /** Where the player arrives when coming back from the Musée du Futur: in front of its door, facing the atrium. */
 export const FUTURE_DOOR_ENTRY = { position: placePoint([0, -WING_DEPTH + 1.6], PLACEMENT), yaw: Math.PI / 2 };
 
@@ -73,8 +77,30 @@ export const medicine = buildSection({
         color: '#5fe8ff',
         label: 'MÉDECINE DE DEMAIN',
         sublabel: 'Musée du Futur · 2028 – 2040',
+        states: [{ when: [DOOR_LOCKED], color: '#ff4d6d', sublabel: 'Verrouillée · audit de sécurité requis' }],
       },
-      interact: { label: 'Franchir la porte', actions: [{ type: 'goToRoom', room: 'futur', entry: 'from_museum' }] },
+      // Locked until the AMAN security audit is passed (ui/Gate.tsx sets the flag).
+      interact: {
+        label: 'Franchir la porte',
+        labelWhen: [{ when: [DOOR_LOCKED], label: 'Auditer la porte' }],
+        actions: [
+          {
+            type: 'if',
+            when: [DOOR_LOCKED],
+            then: [
+              { type: 'if', when: [{ type: 'flag', flag: 'porte_verrou_vue', equals: false }], then: [
+                { type: 'setFlag', flag: 'porte_verrou_vue' },
+                { type: 'narrate', line: 'porte_verrouillee', at: 'med_porte_futur' },
+              ] },
+              {
+                type: 'showPanel',
+                panel: { title: 'La porte est verrouillée', subtitle: 'AMAN Technologies · Audit de sécurité de la porte', text: '', gate: true },
+              },
+            ],
+            else: [{ type: 'goToRoom', room: 'futur', entry: 'from_museum' }],
+          },
+        ],
+      },
       inspect: { description: 'Une porte qui bourdonne doucement. Elle n’a visiblement pas été construite au XIXe siècle.' },
     },
     {
