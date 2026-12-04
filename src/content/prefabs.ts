@@ -457,6 +457,64 @@ export function armillarySphere(): ShapeDef {
   );
 }
 
+/** A plain wooden chair, seat facing +Z. */
+function chair(): ShapeDef {
+  const leg = (x: number, z: number) => part({ kind: 'box', size: [0.04, 0.44, 0.04], ...DARK_WOOD }, [x, 0.22, z]);
+  return group(
+    leg(-0.2, -0.18),
+    leg(0.2, -0.18),
+    leg(-0.2, 0.18),
+    leg(0.2, 0.18),
+    part({ kind: 'box', size: [0.46, 0.05, 0.44], ...WOOD }, [0, 0.465, 0]),
+    part({ kind: 'box', size: [0.46, 0.46, 0.04], ...WOOD }, [0, 0.72, -0.2]),
+  );
+}
+
+/**
+ * Detective Kairo's desk, front (the suspect's side) facing +Z: a desk with a banker's lamp,
+ * case files and a magnifying glass, a chair on each side, and a standing sign.
+ * Footprint about 1.4 m wide and 2 m deep.
+ */
+export function interrogationDesk(): ShapeDef {
+  const top = 0.77;
+  const lampX = -0.45;
+  return group(
+    // Desk
+    part({ kind: 'box', size: [1.4, 0.05, 0.7], ...DARK_WOOD }, [0, top - 0.025, 0]),
+    part({ kind: 'box', size: [0.05, top - 0.05, 0.64], ...DARK_WOOD }, [-0.64, (top - 0.05) / 2, 0]),
+    part({ kind: 'box', size: [0.05, top - 0.05, 0.64], ...DARK_WOOD }, [0.64, (top - 0.05) / 2, 0]),
+    part({ kind: 'box', size: [1.24, 0.42, 0.03], ...DARK_WOOD }, [0, top - 0.26, 0.3]),
+    // Nameplate on the front edge, leaning back
+    part(
+      { kind: 'sign', size: [0.46, 0.09], text: 'Détective Kairo', font: 'sans', background: '#1b1714', color: '#d9a45b', frame: BRASS.color, glow: 0.5 },
+      [0.12, top + 0.05, 0.27],
+      [-0.35, 0, 0],
+    ),
+    // Banker's lamp: brass base and stem, green shade lit from below
+    part({ kind: 'cylinder', radius: 0.07, height: 0.02, ...BRASS }, [lampX, top + 0.01, -0.15]),
+    rod([lampX, top + 0.02, -0.15], [lampX, top + 0.24, -0.15], 0.01, BRASS),
+    part({ kind: 'cylinder', radius: 0.065, height: 0.3, color: '#1f5b3a', roughness: 0.3, metalness: 0.2, emissive: '#1f5b3a', emissiveIntensity: 0.4 }, [lampX, top + 0.27, -0.12], [0, 0, Math.PI / 2]),
+    part({ kind: 'box', size: [0.26, 0.004, 0.08], color: '#ffe3a3', emissive: '#ffd98a', emissiveIntensity: 1.6 }, [lampX, top + 0.215, -0.12]),
+    // Case files, a loose sheet and a magnifying glass
+    part({ kind: 'box', size: [0.32, 0.02, 0.24], color: '#c9a66b', roughness: 0.8 }, [0.1, top + 0.01, -0.05], [0, 0.2, 0]),
+    part({ kind: 'box', size: [0.31, 0.012, 0.23], color: '#a8844c', roughness: 0.8 }, [0.12, top + 0.026, -0.06], [0, 0.32, 0]),
+    part({ kind: 'box', size: [0.2, 0.004, 0.28], color: '#efe6d5', roughness: 0.9 }, [0.42, top + 0.002, 0.06], [0, -0.18, 0]),
+    part({ kind: 'torus', radius: 0.05, tube: 0.008, ...BRASS }, [0.42, top + 0.012, -0.2], [Math.PI / 2, 0, 0]),
+    part({ kind: 'cylinder', radius: 0.035, height: 0.004, ...GLASS }, [0.42, top + 0.012, -0.2]),
+    rod([0.47, top + 0.012, -0.2], [0.58, top + 0.012, -0.24], 0.01, DARK_WOOD),
+    // The suspect's chair (in front) and the detective's chair (behind)
+    part(chair(), [0, 0, 0.72], [0, Math.PI, 0]),
+    part(chair(), [0, 0, -0.68]),
+    // Standing sign beside the desk
+    rod([0.92, 0, 0.1], [0.92, 1.3, 0.1], 0.02, BLACK),
+    part({ kind: 'cylinder', radius: 0.16, height: 0.03, ...BLACK }, [0.92, 0.015, 0.1]),
+    part(
+      { kind: 'sign', size: [0.62, 0.4], text: 'INTERROGATOIRE', subtitle: 'Humain ou IA ? Asseyez-vous.', font: 'sans', background: '#1b1714', color: '#efe6d5', frame: BRASS.color, glow: 0.5 },
+      [0.92, 1.45, 0.12],
+    ),
+  );
+}
+
 export function bench(): ShapeDef {
   return group(
     part({ kind: 'box', size: [2.2, 0.08, 0.5], ...WOOD }, [0, 0.45, 0]),

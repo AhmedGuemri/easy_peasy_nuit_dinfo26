@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber';
 import { getRoom } from '../content';
 import { useGame } from '../engine/store';
+import { Kairo } from './Kairo';
 import { Player } from './Player';
 import { useQuality } from './quality';
 import { Room } from './Room';
@@ -22,6 +23,7 @@ export function Game() {
       <color attach="background" args={['#0d0b09']} />
       <Room key={room.id} room={room} />
       <Player room={room} />
+      <Kairo room={room} />
     </Canvas>
   );
 }

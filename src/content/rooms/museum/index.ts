@@ -1,5 +1,5 @@
 import type { LightDef, ObjectDef, RoomDef } from '../../../engine/types';
-import { armillarySphere, bench } from '../../prefabs';
+import { armillarySphere, bench, interrogationDesk } from '../../prefabs';
 import { communication } from './communication';
 import { knowledge } from './knowledge';
 import { medicine } from './medicine';
@@ -18,6 +18,9 @@ import { space } from './space';
 const sections = [space, medicine, knowledge, communication];
 
 const ATRIUM = 7; // half-size of the atrium
+
+/** Detective Kairo's desk, where the interrogation happens (see ui/Interrogation.tsx). */
+const DETECTIVE_DESK = 'atrium_bureau_detective';
 
 const atriumObjects: ObjectDef[] = [
   {
@@ -47,6 +50,20 @@ const atriumObjects: ObjectDef[] = [
     position: [0, 1.05, 0],
     shape: armillarySphere(),
     inspect: { description: 'Des anneaux de laiton qui décrivent le ciel, tel qu’on l’imaginait autrefois.' },
+  },
+  {
+    // Under the north-west downlight, turned towards the middle of the atrium.
+    id: DETECTIVE_DESK,
+    name: 'Bureau du détective Kairo',
+    position: [-4, 0, -3.5],
+    rotation: [0, Math.PI / 4, 0],
+    collider: [1.7, 1.7],
+    shape: interrogationDesk(),
+    interact: { label: 'S’asseoir', actions: [{ type: 'interrogate', desk: DETECTIVE_DESK }] },
+    inspect: {
+      description:
+        'Des dossiers, une loupe, une lampe verte. Sur la plaque : « Détective Kairo ». Une chaise attend le suspect. Le suspect, c’est vous.',
+    },
   },
   { id: 'atrium_bench_w', name: 'Banc', position: [-4, 0, 4.2], collider: [2.2, 0.5], shape: bench() },
   { id: 'atrium_bench_e', name: 'Banc', position: [4, 0, 4.2], collider: [2.2, 0.5], shape: bench() },
@@ -95,6 +112,7 @@ export const museum: RoomDef = {
       actions: [
         { type: 'narrate', line: 'intro' },
         { type: 'narrate', line: 'intro_2' },
+        { type: 'narrate', line: 'kairo_hello' },
       ],
     },
     ...sections.flatMap((s) => s.triggers),

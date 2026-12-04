@@ -26,7 +26,10 @@ export function runActions(actions: Action[]) {
     const s = useGame.getState();
     switch (action.type) {
       case 'narrate':
-        narrate(action.line);
+        narrate(action.line, action.at);
+        break;
+      case 'interrogate':
+        s.openInterrogation(action.desk);
         break;
       case 'setFlag':
         useGame.setState({ flags: { ...s.flags, [action.flag]: action.value ?? true } });

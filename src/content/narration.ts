@@ -2,8 +2,10 @@ import type { NarrationLine } from '../engine/types';
 
 /**
  * Narrator lines. The key is the line id used by `narrate` actions.
+ * The narrator is Kairo, the museum's floating hourglass: each line appears in its speech
+ * bubble, and `mood` sets the colour of its eyes while it speaks (default 'idle').
  * Voice file: drop `public/audio/<id>.mp3` (or set `audio`). Without a file,
- * the subtitle is shown on its own for a duration based on its length.
+ * the bubble is shown on its own for a duration based on its length.
  *
  * The `vo_*` lines are the exhibits' voice-overs, translated from the script
  * "Inventions That Changed Our Lives". Voice direction, by tone:
@@ -16,12 +18,25 @@ export const narrationLines: Record<string, NarrationLine> = {
   /* ----- Atrium ----- */
   intro: {
     text: "Voici l'histoire de quelqu'un qui entra dans un musée désert. Ce quelqu'un, c'est vous.",
+    mood: 'happy',
   },
   intro_2: {
     text: 'Quatre ailes s’offraient à vous. Une personne raisonnable commencerait par celle d’en face.',
+    mood: 'suspicious',
+  },
+  kairo_hello: {
+    text: 'Et moi, c’est Kairo. Un sablier qui flotte et qui parle : le guide de ce musée. Je raconte, vous marchez. Et si vous doutez d’être humain, mon bureau est là, dans l’atrium.',
+    mood: 'happy',
   },
   atrium_plaque: {
     text: 'Vous avez lu la plaque. Vous connaissez désormais le plan, ce qui ne vous empêchera pas de vous perdre.',
+    mood: 'suspicious',
+  },
+
+  /* ----- Detective Kairo's desk (atrium) ----- */
+  interro_quit: {
+    text: 'Partir en plein interrogatoire ? Suspect… mais aussi très humain. L’affaire est suspendue.',
+    mood: 'suspicious',
   },
 
   /* ----- Entering each wing ----- */
@@ -30,60 +45,74 @@ export const narrationLines: Record<string, NarrationLine> = {
   },
   enter_medicine: {
     text: "L'aile de la médecine. Ne touchez à rien. Surtout pas aux bocaux.",
+    mood: 'worried',
   },
   enter_knowledge: {
     text: "L'aile du savoir et de l'éducation. Vous sentiez que vous alliez apprendre quelque chose. Ou pas.",
+    mood: 'suspicious',
   },
   enter_space: {
     text: "L'aile de l'espace. L'univers est immense. La salle, nettement moins.",
+    mood: 'happy',
   },
 
   /* ----- Médecine (voice-overs) ----- */
   // Émotion
   vo_mrna: {
     text: 'Le monde s’est tu. Les hôpitaux débordaient. Des familles se disaient adieu à travers une vitre. Puis, après des décennies d’un travail discret auquel presque personne ne croyait, un message fut écrit pour nos cellules. En moins d’un an, l’espoir est arrivé dans un minuscule flacon.',
+    mood: 'worried',
   },
   // Émotion
   vo_hpv: {
     text: 'Pendant des générations, des mères, des sœurs et des filles ont été emportées par un cancer que nous ne savions pas arrêter. Aujourd’hui, une simple injection faite à un enfant peut l’arrêter avant même qu’il ne commence. Toute une génération pourrait grandir sans jamais connaître son nom.',
+    mood: 'worried',
   },
   // Émotion
   vo_gene: {
     text: 'Certains enfants grandissaient en regardant le monde s’effacer peu à peu dans l’obscurité. Les médecins ne pouvaient que dire : il n’y a rien à faire. Jusqu’à aujourd’hui. Un traitement, un gène sain, et pour la première fois, ils ont pu voir les étoiles, et le visage de leur mère.',
+    mood: 'worried',
   },
 
   /* ----- Communication (voice-overs) ----- */
   // Émotion
   vo_videocall: {
     text: 'La distance, c’était attendre des lettres, manquer les premiers pas, oublier le son d’une voix. Aujourd’hui, une grand-mère, à des océans de là, peut regarder son petit-enfant souffler ses bougies, en direct. Les kilomètres existent toujours, mais ils ne veulent plus dire adieu.',
+    mood: 'worried',
   },
   // Inspiration
   vo_messaging: {
     text: 'Un message coûtait de l’argent. Et pour beaucoup de familles loin de chez elles, c’était de l’argent qu’elles n’avaient pas. Puis les mots sont devenus gratuits. Aujourd’hui, des milliards de personnes restent en contact, un message à la fois, où qu’elles soient.',
+    mood: 'happy',
   },
   // Émotion
   vo_caption: {
     text: 'Imaginez une pièce pleine de rires, sans comprendre la blague. Pour des millions de personnes sourdes, c’était le quotidien. Aujourd’hui, chaque mot apparaît à l’instant où il est prononcé. Plus personne n’a à rester en dehors de la conversation.',
+    mood: 'worried',
   },
   tv_on: {
     text: "Vous avez allumé le téléviseur. Comme si vous n'aviez rien de mieux à faire.",
+    mood: 'suspicious',
   },
   tv_off: {
     text: "Vous l'avez éteint. La pièce sembla soudain plus silencieuse.",
+    mood: 'sleepy',
   },
 
   /* ----- Savoir & éducation (voice-overs) ----- */
   // Inspiration
   vo_ereader: {
     text: 'Toute une bibliothèque, plus légère qu’un seul livre. N’importe quelle histoire, dans n’importe quelle langue, à n’importe quelle heure, avec un texte aussi grand que vos yeux en ont besoin. Lire ne dépend plus de l’endroit où l’on vit.',
+    mood: 'happy',
   },
   // Inspiration
   vo_languages: {
     text: 'Apprendre une langue, c’était des cours coûteux et des années d’étude. Aujourd’hui, ça tient dans la poche. Cinq minutes par jour, et le monde devient un peu plus petit.',
+    mood: 'happy',
   },
   // Inspiration
   vo_ai_tutor: {
     text: 'Tous les enfants ne peuvent pas se payer un professeur particulier. Toutes les questions ne peuvent pas attendre demain. Aujourd’hui, chaque élève a un guide patient, qui ne se lasse jamais de demander : « Tu veux que je t’explique autrement ? »',
+    mood: 'happy',
   },
 
   /* ----- Espace (voice-overs) ----- */
@@ -101,5 +130,6 @@ export const narrationLines: Record<string, NarrationLine> = {
   },
   mobile_look: {
     text: 'Vous avez levé les yeux vers les planètes. Elles ne vous ont pas rendu votre regard.',
+    mood: 'sleepy',
   },
 };

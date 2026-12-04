@@ -1,12 +1,14 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { findObject } from '../content';
 import { check, inspect, interactWith, runActions } from '../engine/actions';
 import { blocked, roomColliders, type Box } from '../engine/collision';
+import { deskSeat } from '../engine/kairo';
 import { areaAt } from '../engine/walls';
 import { player, registry } from '../engine/player';
 import { isLocked, requestLock, setLockElement } from '../engine/pointerLock';
-import { useGame } from '../engine/store';
+import { overlayOpen, useGame } from '../engine/store';
 import type { RoomDef } from '../engine/types';
 
 const EYE_HEIGHT = 1.65;
@@ -21,8 +23,17 @@ type Pick = { kind: 'object'; id: string; point: THREE.Vector3; distance: number
 
 const canAct = () => {
   const s = useGame.getState();
-  return s.phase === 'playing' && !s.panel && !s.inspecting;
+  return s.phase === 'playing' && !overlayOpen(s);
 };
+
+/** Typing in a text field (the interrogation): game keys must not fire. */
+const typing = (e: KeyboardEvent) => {
+  const el = e.target as HTMLElement | null;
+  return !!el && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT' || el.isContentEditable);
+};
+
+/** Shortest signed angle from `from` to `to`. */
+const angleTo = (from: number, to: number) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
 
 const clampPitch = (p: number) => Math.max(-MAX_PITCH, Math.min(MAX_PITCH, p));
 
@@ -76,9 +87,11 @@ export function Player({ room }: { room: RoomDef }) {
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (typing(e) && e.code !== 'Escape') return;
       const s = useGame.getState();
       if (e.code === 'Escape') {
-        if (s.inspecting) s.closeInspect();
+        if (s.interrogation) s.closeInterrogation();
+        else if (s.inspecting) s.closeInspect();
         else if (s.panel) s.closePanel();
         else if (s.menu) useGame.setState({ menu: null });
         else if (s.phase === 'playing') s.pause();
@@ -233,6 +246,19 @@ export function Player({ room }: { room: RoomDef }) {
           player.x = nx;
           player.z = nz;
         }
+      }
+    }
+
+    /* ----- Interrogation: turn to face Kairo behind its desk ----- */
+    if (s.interrogation && s.phase === 'playing') {
+      const desk = findObject(room.id, s.interrogation);
+      if (desk) {
+        const [kx, ky, kz] = deskSeat(desk.position, player.x, player.z);
+        const dx = kx - player.x;
+        const dz = kz - player.z;
+        const f = 1 - Math.exp(-dt * 4);
+        player.yaw += angleTo(player.yaw, Math.atan2(-dx, -dz)) * f;
+        player.pitch += (clampPitch(Math.atan2(ky - EYE_HEIGHT, Math.hypot(dx, dz))) - player.pitch) * f;
       }
     }
 

@@ -1,3 +1,5 @@
+import type { KairoMood } from './kairo';
+
 export type Vec3 = [number, number, number];
 /** A point or size on the floor plane: [x, z]. */
 export type Vec2 = [number, number];
@@ -14,13 +16,18 @@ export type Condition =
   | { type: 'not'; condition: Condition };
 
 export type Action =
-  /** Queue a narrator line (id from content/narration.ts). */
-  | { type: 'narrate'; line: string }
+  /**
+   * Queue a narrator line (id from content/narration.ts). Kairo speaks it; with `at` (an object
+   * id), Kairo flies over to that object while it speaks.
+   */
+  | { type: 'narrate'; line: string; at?: string }
   | { type: 'setFlag'; flag: string; value?: boolean }
   | { type: 'toggleFlag'; flag: string }
   | { type: 'giveItem'; item: string }
   | { type: 'removeItem'; item: string }
   | { type: 'showPanel'; panel: PanelDef }
+  /** Sit down for Detective Kairo's interrogation; `desk` is the id of the desk object. */
+  | { type: 'interrogate'; desk: string }
   /** End the game once the narrator has finished speaking. */
   | { type: 'end' }
   | { type: 'if'; when: Condition[]; then: Action[]; else?: Action[] };
@@ -187,6 +194,8 @@ export interface RoomDef {
 
 export interface NarrationLine {
   text: string;
+  /** Kairo's mood while saying it, shown by the colour of its eyes (default 'idle'). */
+  mood?: KairoMood;
   /** Audio path relative to /public. Defaults to "audio/<id>.mp3". */
   audio?: string;
   /** Seconds on screen when there is no audio file. Defaults to a length-based estimate. */

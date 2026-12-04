@@ -6,9 +6,9 @@ import { makeTextTexture, type TextLine } from './textTexture';
 
 type PedestalShape = Extract<ShapeDef, { kind: 'pedestal' }>;
 
-/** Square-ish blob, dark in the middle and fading out: alpha only, tinted black by the material. */
+/** Soft round blob, dark in the middle and fading out: alpha only, tinted black by the material. */
 let blobTexture: THREE.CanvasTexture | null = null;
-function getBlobTexture() {
+export function getBlobTexture() {
   if (blobTexture) return blobTexture;
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 128;

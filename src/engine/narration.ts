@@ -1,7 +1,7 @@
 import { narrationLines } from '../content';
 import { useGame } from './store';
 
-type QueueItem = { kind: 'line'; id: string } | { kind: 'call'; fn: () => void };
+type QueueItem = { kind: 'line'; id: string; at: string | null } | { kind: 'call'; fn: () => void };
 
 interface Current {
   id: string;
@@ -19,10 +19,13 @@ let paused = false;
 
 const estimateMs = (text: string) => Math.max(2500, text.length * 65);
 
-/** Queue a narrator line; lines play one after another. A line already playing or queued is not queued again. */
-export function narrate(id: string) {
+/**
+ * Queue a narrator line; lines play one after another. A line already playing or queued is not
+ * queued again. `at`: id of an object Kairo flies to while saying the line.
+ */
+export function narrate(id: string, at?: string) {
   if (current?.id === id || queue.some((q) => q.kind === 'line' && q.id === id)) return;
-  queue.push({ kind: 'line', id });
+  queue.push({ kind: 'line', id, at: at ?? null });
   if (!current) next();
 }
 
@@ -40,7 +43,7 @@ export function clearNarration() {
   }
   current = null;
   paused = false;
-  useGame.setState({ subtitle: null });
+  useGame.setState({ subtitle: null, speech: null });
 }
 
 export function pauseNarration() {
@@ -78,7 +81,7 @@ function next() {
   current = null;
   const item = queue.shift();
   if (!item) {
-    useGame.setState({ subtitle: null });
+    useGame.setState({ subtitle: null, speech: null });
     return;
   }
   if (item.kind === 'call') {
@@ -95,7 +98,7 @@ function next() {
     return;
   }
 
-  useGame.setState({ subtitle: line.text });
+  useGame.setState({ subtitle: line.text, speech: { id: item.id, at: item.at } });
   const c: Current = { id: item.id, timerStart: 0, remaining: 0 };
   current = c;
 

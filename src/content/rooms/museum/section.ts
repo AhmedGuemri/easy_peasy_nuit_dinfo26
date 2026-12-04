@@ -34,7 +34,7 @@ export interface ExhibitOptions {
   /**
    * Narrator line about this exhibit. Played automatically the first time the player comes
    * within APPROACH metres (only when the exhibit is listed in a section's `exhibits`),
-   * and replayed with "Écouter" on the item.
+   * and replayed with "Écouter" on the item. Kairo flies over to the exhibit while saying it.
    */
   voiceOver?: string;
 }
@@ -55,7 +55,7 @@ function voiceOverZone(o: ExhibitOptions): TriggerDef | null {
     when: [{ type: 'not', condition: { type: 'flag', flag: heardFlag(o.id) } }],
     actions: [
       { type: 'setFlag', flag: heardFlag(o.id) },
-      { type: 'narrate', line: o.voiceOver },
+      { type: 'narrate', line: o.voiceOver, at: o.id },
     ],
   };
 }
@@ -72,7 +72,7 @@ export function exhibit(o: ExhibitOptions): ObjectDef[] {
           label: 'Écouter',
           actions: [
             { type: 'setFlag', flag: heardFlag(o.id) },
-            { type: 'narrate', line: o.voiceOver },
+            { type: 'narrate', line: o.voiceOver, at: o.id },
           ],
         }
       : undefined);

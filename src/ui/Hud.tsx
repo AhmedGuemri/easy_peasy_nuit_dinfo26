@@ -1,8 +1,9 @@
 import { useEffect, type ReactNode } from 'react';
-import { findObject, getRoom, items } from '../content';
+import { findObject, getRoom, items, narrationLines } from '../content';
 import { inspect, interactLabel, interactWith } from '../engine/actions';
+import { bubble, MOOD_COLOR } from '../engine/kairo';
 import { requestLock } from '../engine/pointerLock';
-import { useGame } from '../engine/store';
+import { overlayOpen, useGame } from '../engine/store';
 
 function Key({ children }: { children: ReactNode }) {
   return (
@@ -12,18 +13,45 @@ function Key({ children }: { children: ReactNode }) {
   );
 }
 
-function Subtitles() {
+const setBubble = (el: HTMLDivElement | null) => {
+  bubble.el = el;
+};
+const setBubbleTail = (el: HTMLSpanElement | null) => {
+  bubble.tail = el;
+};
+
+/**
+ * Kairo's speech bubble: the narrator's lines. The 3D Kairo (scene/Kairo.tsx) moves it next to
+ * itself every frame, or docks it at the bottom of the screen when it is out of view.
+ */
+function KairoBubble() {
   const subtitle = useGame((s) => s.subtitle);
-  if (!subtitle) return null;
+  const mood = useGame((s) => (s.speech ? narrationLines[s.speech.id]?.mood : undefined) ?? 'idle');
+  const interrogating = useGame((s) => !!s.interrogation);
+  if (!subtitle || interrogating) return null;
+  const colour = MOOD_COLOR[mood];
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-10 z-20 flex justify-center px-6">
-      <p
-        key={subtitle}
-        aria-live="polite"
-        className="rise max-w-3xl bg-ink/75 px-6 py-3 text-center font-display text-2xl leading-snug text-ivory shadow-lg"
-      >
-        {subtitle}
-      </p>
+    <div
+      ref={setBubble}
+      className="pointer-events-none absolute left-0 top-0 z-20 w-[min(34rem,calc(100vw-2rem))]"
+      // Hidden until Kairo has put it in place.
+      style={{ opacity: 0, willChange: 'transform' }}
+    >
+      <div key={subtitle} className="rise rounded-xl border border-l-4 border-ivory/15 bg-ink/85 px-5 py-3 shadow-xl" style={{ borderLeftColor: colour }}>
+        <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.3em]" style={{ color: colour }}>
+          <span className="h-2 w-2 rounded-full" style={{ background: colour }} />
+          Kairo
+        </p>
+        <p aria-live="polite" className="mt-1 font-display text-xl leading-snug text-ivory">
+          {subtitle}
+        </p>
+      </div>
+      <span
+        ref={setBubbleTail}
+        aria-hidden
+        className="absolute top-full -ml-2 h-0 w-0 border-x-8 border-t-10 border-x-transparent border-t-ink/85"
+        style={{ display: 'none' }}
+      />
     </div>
   );
 }
@@ -184,8 +212,8 @@ export function Hud() {
   const phase = useGame((s) => s.phase);
   const mode = useGame((s) => s.mode);
   const locked = useGame((s) => s.locked);
-  const overlay = useGame((s) => !!s.panel || !!s.inspecting);
-  if (phase !== 'playing') return phase === 'ended' ? null : <Subtitles />;
+  const overlay = useGame(overlayOpen);
+  if (phase !== 'playing') return phase === 'ended' ? null : <KairoBubble />;
 
   return (
     <>
@@ -199,7 +227,7 @@ export function Hud() {
       <AreaIndicator />
       <Inventory />
       <Toast />
-      <Subtitles />
+      <KairoBubble />
       {!overlay && (
         <p className="pointer-events-none absolute bottom-3 left-4 z-10 flex items-center gap-2 text-xs text-ivory/60">
           <Key>Échap</Key> Pause

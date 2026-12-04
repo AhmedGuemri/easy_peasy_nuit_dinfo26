@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { startRoomId } from '../content';
+import type { KairoMood } from './kairo';
 import { clearNarration, pauseNarration, resumeNarration, setNarrationVolume } from './narration';
 import { placeAtSpawn, player, type Pose } from './player';
 import { releaseLock, requestLock } from './pointerLock';
@@ -35,7 +36,14 @@ export interface GameState {
   locked: boolean;
   /** Area of the room the player is standing in. */
   areaId: string | null;
+  /** Text of the line Kairo is saying, shown in its speech bubble. */
   subtitle: string | null;
+  /** The line being said: its id, and the object Kairo flies to while saying it. */
+  speech: { id: string; at: string | null } | null;
+  /** Id of the desk while Detective Kairo's interrogation is open. */
+  interrogation: string | null;
+  /** Kairo's mood set by the interrogation; overrides the mood of the line being said. */
+  kairoMood: KairoMood | null;
   panel: PanelDef | null;
   inspecting: string | null;
   hovered: string | null;
@@ -55,9 +63,24 @@ export interface GameState {
   closePanel: () => void;
   openInspect: (objectId: string) => void;
   closeInspect: () => void;
+  openInterrogation: (desk: string) => void;
+  closeInterrogation: () => void;
 }
 
-const overlaysClosed = { panel: null, inspecting: null, menu: null, moveTarget: null, hovered: null, toast: null };
+const overlaysClosed = {
+  panel: null,
+  inspecting: null,
+  interrogation: null,
+  kairoMood: null,
+  menu: null,
+  moveTarget: null,
+  hovered: null,
+  toast: null,
+};
+
+/** True while a panel, the inspect view or the interrogation covers the game. */
+export const overlayOpen = (s: Pick<GameState, 'panel' | 'inspecting' | 'interrogation'>) =>
+  !!s.panel || !!s.inspecting || !!s.interrogation;
 
 export const useGame = create<GameState>()(
   persist(
@@ -65,7 +88,7 @@ export const useGame = create<GameState>()(
       /** Keyboard mode owns the pointer only while the player is actually walking around. */
       const syncLock = () => {
         const s = get();
-        if (s.phase === 'playing' && s.mode === 'keyboard' && !s.panel && !s.inspecting) requestLock();
+        if (s.phase === 'playing' && s.mode === 'keyboard' && !overlayOpen(s)) requestLock();
         else releaseLock();
       };
 
@@ -85,6 +108,7 @@ export const useGame = create<GameState>()(
         locked: false,
         areaId: null,
         subtitle: null,
+        speech: null,
         ...overlaysClosed,
 
         start: (fresh) => {
@@ -110,7 +134,7 @@ export const useGame = create<GameState>()(
         resume: () => {
           if (get().phase !== 'paused') return;
           set({ phase: 'playing' });
-          resumeNarration();
+          if (!get().interrogation) resumeNarration();
           syncLock();
         },
 
@@ -151,6 +175,19 @@ export const useGame = create<GameState>()(
         },
         closeInspect: () => {
           set({ inspecting: null });
+          syncLock();
+        },
+        // Kairo cannot narrate and interrogate at once: the line being said waits until the visitor leaves the desk.
+        openInterrogation: (desk) => {
+          if (get().interrogation) return;
+          pauseNarration();
+          set({ interrogation: desk, kairoMood: 'suspicious', menu: null, moveTarget: null, hovered: null });
+          syncLock();
+        },
+        closeInterrogation: () => {
+          if (!get().interrogation) return;
+          set({ interrogation: null, kairoMood: null });
+          if (get().phase === 'playing') resumeNarration();
           syncLock();
         },
       };
