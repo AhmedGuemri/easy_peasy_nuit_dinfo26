@@ -7,7 +7,8 @@
 <meta name="description" content="Vingt ans de miracles humains, de 2006 à 2026. Explorez la collection en 3D, entrez dans le musée, puis franchissez la porte du futur.">
 <meta name="theme-color" content="#5fb4e6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#02050f" media="(prefers-color-scheme: dark)">
-<link rel="preload" as="image" href="video/musee-jour.jpg">
+<link rel="preload" as="image" href="video/musee-jour.jpg" media="(prefers-color-scheme: light)">
+<link rel="preload" as="image" href="video/musee-nuit.jpg" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -41,13 +42,16 @@ button{font:inherit;color:inherit}
 #sea{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-1}
 /* Background film (landing/video/): the museum on the sea, from stone to glass. A still image when
    motion is reduced or data is saved; the WebGL ocean (#sea) stays as the fallback if it cannot load.
-   Veils keep the text readable: a pale one on the left in light mode, a night one in dark mode. */
+   Day film in light mode, night film in dark mode. Veils keep the text readable: a pale one on the
+   left in light mode, a light night tint in dark mode. */
 .bg{position:fixed;inset:0;z-index:-1;display:none;background:#cfdfe6 url(video/musee-jour.jpg) center/cover no-repeat}
+:root[data-theme=dark] .bg{background-image:url(video/musee-nuit.jpg);background-color:#050b18}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bg{background-image:url(video/musee-nuit.jpg);background-color:#050b18}}
 .has-video .bg{display:block}.has-video #sea{display:none}
 .bg video{width:100%;height:100%;object-fit:cover;display:block}
 .bg::before,.bg::after{content:"";position:absolute;inset:0;pointer-events:none}
 .bg::before{background:light-dark(rgba(255,255,255,.68),transparent);-webkit-mask-image:linear-gradient(100deg,#000 0%,rgba(0,0,0,.5) 42%,transparent 70%);mask-image:linear-gradient(100deg,#000 0%,rgba(0,0,0,.5) 42%,transparent 70%)}
-.bg::after{background:light-dark(transparent,rgba(2,6,18,.64))}
+.bg::after{background:light-dark(transparent,rgba(2,6,18,.3))}
 @media(max-width:760px){.bg::before{-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 45%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 45%,transparent 75%)}}
 /* Over the film, the intro sentence needs more contrast than the secondary label colour. */
 .has-video .hero .lead{color:light-dark(rgba(0,0,0,.8),rgba(255,255,255,.86))}
@@ -335,14 +339,21 @@ const water=new THREE.Mesh(new THREE.PlaneGeometry(600,600,240,240),new THREE.Sh
  gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
  }`}));water.rotation.x=-Math.PI/2;S0.add(water);
-/* Background film: replaces the ocean. Smaller file on small screens; a still image (the .bg
-   background) when motion is reduced or the visitor saves data. */
+/* Background film: replaces the ocean. Day or night film to match the theme, smaller file on small
+   screens; a still image (the .bg background) when motion is reduced or the visitor saves data. */
 const bgv=$('#bgv'),conn=navigator.connection,saveData=!!conn&&(conn.saveData||/2g/.test(conn.effectiveType||''));
 let film=true;document.documentElement.classList.add('has-video');
 const filmOn=!reduce&&!saveData;
 const playFilm=()=>{if(filmOn&&!document.hidden)bgv.play().catch(()=>{})};
-if(filmOn){const start=()=>{bgv.src=innerWidth*Math.min(devicePixelRatio,2)>1400?'video/musee-jour-1080.mp4':'video/musee-jour-720.mp4';playFilm()};
+const filmSrc=()=>`video/musee-${isDark()?'nuit':'jour'}-${innerWidth*Math.min(devicePixelRatio,2)>1400?1080:720}.mp4`;
+let filmStarted=false;
+const loadFilm=()=>{const src=filmSrc();if(!bgv.src.endsWith(src)){bgv.src=src;playFilm()}};
+if(filmOn){const start=()=>{filmStarted=true;loadFilm()};
  document.readyState==='complete'?start():addEventListener('load',start,{once:true})}
+// The theme can change while the page is open (system setting or data-theme).
+const refilm=()=>{if(filmStarted)loadFilm()};
+new MutationObserver(refilm).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',refilm);
 bgv.addEventListener('error',()=>{film=false;document.documentElement.classList.remove('has-video')});
 function seaSize(){R0.setSize(innerWidth,innerHeight,false);C0.aspect=innerWidth/innerHeight;C0.updateProjectionMatrix()}addEventListener('resize',seaSize);seaSize();
 const watchTheme=()=>{target=isDark()?'night':'day'};new MutationObserver(watchTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',watchTheme);
