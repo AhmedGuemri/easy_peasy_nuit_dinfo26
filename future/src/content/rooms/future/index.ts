@@ -238,7 +238,7 @@ const gallery: ObjectDef[] = [
     name: 'Bracelet de douleur · 2029',
     position: [4, 0, -10.5],
     collider: [1.3, 1.3],
-    shape: { kind: 'hologram', color: TEAL, lift: 1.55, spin: 0, plaque: { title: '2029', subtitle: 'La douleur visible' }, content: { kind: 'image', src: '@fs/C:/Users/farah/Downloads/Gemini_Generated_Image_rwk7cxrwk7cxrwk7.png', size: [1.2, 0.9], cutout: 8, clear: [[0.55, 0.52]], billboard: true } },
+    shape: { kind: 'hologram', color: TEAL, lift: 1.55, spin: 0, plaque: { title: '2029', subtitle: 'La douleur visible' }, content: { kind: 'image', src: 'images/bracelet-douleur-2029.png', size: [1.2, 0.9], cutout: 8, clear: [[0.55, 0.52]], billboard: true } },
     interact: {
       label: 'Essayer le bracelet',
       labelWhen: [{ when: [{ type: 'flag', flag: 'braceletEssaye' }], label: 'Retirer le bracelet' }],
@@ -270,7 +270,7 @@ const gallery: ObjectDef[] = [
     name: 'Pilule d’exercice · 2040',
     position: [0, 0, -14.2],
     collider: [1.3, 1.3],
-    shape: { kind: 'hologram', color: TEAL, lift: 1.55, spin: 0, plaque: { title: '2040', subtitle: 'Le sport en pilule' }, content: { kind: 'image', src: '@fs/C:/Users/farah/Downloads/Gemini_Generated_Image_ppbvjuppbvjuppbv.png', size: [1.2, 0.9], cutout: 8, billboard: true } },
+    shape: { kind: 'hologram', color: TEAL, lift: 1.55, spin: 0, plaque: { title: '2040', subtitle: 'Le sport en pilule' }, content: { kind: 'image', src: 'images/pilule-exercice-2040.png', size: [1.2, 0.9], cutout: 8, billboard: true } },
     interact: {
       label: 'Avaler la pilule',
       labelWhen: [{ when: [{ type: 'flag', flag: 'piluleAvalee' }], label: 'En reprendre une' }],
