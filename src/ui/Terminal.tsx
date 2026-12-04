@@ -67,7 +67,7 @@ export function Terminal({ title, subtitle, intro, onClose }: { title: string; s
   };
 
   return (
-    <div className="absolute inset-0 z-30 flex items-center justify-center bg-ink/60 px-4 backdrop-blur-sm" onClick={onClose}>
+    <div className="subtitle-room absolute inset-0 z-30 flex items-center justify-center bg-ink/60 px-4 backdrop-blur-sm" onClick={onClose}>
       <div
         role="dialog"
         aria-label={title}

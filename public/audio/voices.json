@@ -1,0 +1,207 @@
+{
+  "atrium_plaque": {
+    "hash": "025417b1c368",
+    "voice": "aura-2-hector-fr",
+    "chars": 103
+  },
+  "bracelet_essai": {
+    "hash": "28fac3e21b2c",
+    "voice": "aura-2-hector-fr",
+    "chars": 108
+  },
+  "bracelet_retire": {
+    "hash": "28339ab36570",
+    "voice": "aura-2-hector-fr",
+    "chars": 73
+  },
+  "capsule_prise": {
+    "hash": "703bf9991494",
+    "voice": "aura-2-hector-fr",
+    "chars": 107
+  },
+  "enter_communication": {
+    "hash": "4d653c08cb2c",
+    "voice": "aura-2-hector-fr",
+    "chars": 124
+  },
+  "enter_knowledge": {
+    "hash": "379838d151aa",
+    "voice": "aura-2-hector-fr",
+    "chars": 97
+  },
+  "enter_medicine": {
+    "hash": "a609fd28fd30",
+    "voice": "aura-2-hector-fr",
+    "chars": 65
+  },
+  "enter_space": {
+    "hash": "1900d3507d09",
+    "voice": "aura-2-hector-fr",
+    "chars": 69
+  },
+  "essaim_bourdonne": {
+    "hash": "f609dc672cf2",
+    "voice": "aura-2-hector-fr",
+    "chars": 99
+  },
+  "futur_alerte": {
+    "hash": "92286c5f14b8",
+    "voice": "aura-2-hector-fr",
+    "chars": 112
+  },
+  "futur_arrivee": {
+    "hash": "0a84d1294ddf",
+    "voice": "aura-2-hector-fr",
+    "chars": 100
+  },
+  "futur_galerie": {
+    "hash": "3f4e164645b5",
+    "voice": "aura-2-hector-fr",
+    "chars": 116
+  },
+  "future_door_near": {
+    "hash": "5d153bd173ab",
+    "voice": "aura-2-hector-fr",
+    "chars": 138
+  },
+  "interro_quit": {
+    "hash": "59df7322c387",
+    "voice": "aura-2-hector-fr",
+    "chars": 90
+  },
+  "intro": {
+    "hash": "e5aaa4d38c2a",
+    "voice": "aura-2-hector-fr",
+    "chars": 87
+  },
+  "intro_2": {
+    "hash": "5515a41ea225",
+    "voice": "aura-2-hector-fr",
+    "chars": 91
+  },
+  "kairo_hello": {
+    "hash": "ceded78847d8",
+    "voice": "aura-2-hector-fr",
+    "chars": 172
+  },
+  "mobile_look": {
+    "hash": "1d6ca99f8112",
+    "voice": "aura-2-hector-fr",
+    "chars": 84
+  },
+  "musee_restaure": {
+    "hash": "9d70274c97a0",
+    "voice": "aura-2-hector-fr",
+    "chars": 133
+  },
+  "patient_gueri": {
+    "hash": "d2a96eecb900",
+    "voice": "aura-2-hector-fr",
+    "chars": 151
+  },
+  "patient_merci": {
+    "hash": "22b38165965a",
+    "voice": "aura-2-hector-fr",
+    "chars": 98
+  },
+  "patient_sans_vaccin": {
+    "hash": "9259a9a3dca0",
+    "voice": "aura-2-hector-fr",
+    "chars": 108
+  },
+  "pilule_avalee": {
+    "hash": "cb8148c596a9",
+    "voice": "aura-2-hector-fr",
+    "chars": 133
+  },
+  "pilule_deja": {
+    "hash": "b5fa9853f8fe",
+    "voice": "aura-2-hector-fr",
+    "chars": 84
+  },
+  "porte_audit_ouverte": {
+    "hash": "78938b25e041",
+    "voice": "aura-2-hector-fr",
+    "chars": 138
+  },
+  "porte_verrouillee": {
+    "hash": "e6e06c21c8e3",
+    "voice": "aura-2-hector-fr",
+    "chars": 129
+  },
+  "soins_entree": {
+    "hash": "655cc70a8c3b",
+    "voice": "aura-2-hector-fr",
+    "chars": 158
+  },
+  "tv_off": {
+    "hash": "764352e00161",
+    "voice": "aura-2-hector-fr",
+    "chars": 61
+  },
+  "tv_on": {
+    "hash": "ce21905d299b",
+    "voice": "aura-2-hector-fr",
+    "chars": 76
+  },
+  "vo_ai_tutor": {
+    "hash": "b9af61faec9e",
+    "voice": "aura-2-hector-fr",
+    "chars": 245
+  },
+  "vo_blackhole": {
+    "hash": "0c9a3556a0d5",
+    "voice": "aura-2-hector-fr",
+    "chars": 229
+  },
+  "vo_caption": {
+    "hash": "a7c62f6e6bbe",
+    "voice": "aura-2-hector-fr",
+    "chars": 246
+  },
+  "vo_ereader": {
+    "hash": "2883eb935321",
+    "voice": "aura-2-hector-fr",
+    "chars": 236
+  },
+  "vo_gene": {
+    "hash": "4b6fc8436d5c",
+    "voice": "aura-2-hector-fr",
+    "chars": 282
+  },
+  "vo_hpv": {
+    "hash": "34e26713a8d6",
+    "voice": "aura-2-hector-fr",
+    "chars": 290
+  },
+  "vo_languages": {
+    "hash": "4b348a9d703f",
+    "voice": "aura-2-hector-fr",
+    "chars": 169
+  },
+  "vo_messaging": {
+    "hash": "9b9c2e8137b7",
+    "voice": "aura-2-hector-fr",
+    "chars": 263
+  },
+  "vo_mrna": {
+    "hash": "87a6884e461d",
+    "voice": "aura-2-hector-fr",
+    "chars": 283
+  },
+  "vo_rocket": {
+    "hash": "7d604b799e53",
+    "voice": "aura-2-hector-fr",
+    "chars": 201
+  },
+  "vo_videocall": {
+    "hash": "1c55b8dca9b2",
+    "voice": "aura-2-hector-fr",
+    "chars": 279
+  },
+  "vo_webb": {
+    "hash": "82f5a81b7bcf",
+    "voice": "aura-2-hector-fr",
+    "chars": 234
+  }
+}

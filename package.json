@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "build:site": "node scripts/build-site.mjs",
     "serve:site": "node scripts/serve-site.mjs",
+    "voices": "node --disable-warning=ExperimentalWarning scripts/generate-voices.mjs",
     "postinstall": "npm ci --prefix functions --no-audit --no-fund"
   },
   "dependencies": {
