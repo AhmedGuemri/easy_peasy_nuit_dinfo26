@@ -39,13 +39,39 @@ npm run build      # type check + production build in dist/
 npm run preview    # serve the production build
 ```
 
+## Run the whole website on another computer
+
+Landing page (with its background films), the game with the Musée du Futur, and the Gemini guide, all on one local server:
+
+1. Install [Node.js 22](https://nodejs.org) (LTS) and [Git](https://git-scm.com).
+2. Get the code, on the website branch:
+   ```bash
+   git clone https://github.com/AhmedGuemri/nuit_dinfo26.git
+   cd nuit_dinfo26
+   git checkout site/landing-integration
+   ```
+3. Add the Gemini key (ask the team; never commit it). Create the file `functions/.secret.local` containing one line:
+   ```
+   GEMINI_API_KEY=the-key
+   ```
+   Without it the site works, but the guide says it is not configured. `GUIDE_MOCK=1` gives canned answers instead.
+4. Build and serve (the first build installs the packages, a few minutes):
+   ```bash
+   npm run build:site
+   npm run serve:site
+   ```
+5. Open http://127.0.0.1:5050/ (not port 5000, which macOS uses for AirPlay). After pulling new changes, run step 4 again.
+
+To open it from a phone or another computer on the same Wi-Fi, start the server with `HOST=0.0.0.0 npm run serve:site` (Windows PowerShell: `$env:HOST="0.0.0.0"; npm run serve:site`) and open `http://<this computer's IP>:5050/`. Anyone on that network can then use the guide with your key, so only do this on a network you trust.
+
 ## The website (landing page + museum + future portal)
 
 The repo also holds the public website around the game. Each part keeps its own code and can be worked on separately:
 
 ```
 landing/
-  index.html          landing page: WebGL ocean, two portals, the 12 inventions in 3D (plain HTML, Three.js from a CDN)
+  index.html          landing page: background film (day/night), two portals, the 12 inventions in 3D (plain HTML, Three.js from a CDN)
+  video/              the background films and their stills
   404.html
   future/index.html   redirect to /museum/?salle=futur (keeps the landing page's portal URL)
 (repo root)           the museum game; it becomes /museum/ on the website. The Musée du Futur (2026 to 2046)

@@ -1,6 +1,7 @@
 // Local test server for the built site: serves dist/ and answers /api/guide with the
 // same code as the Cloud Function. Run `npm run build:site` first.
 //   npm run serve:site                      http://127.0.0.1:5050 (5000 is taken by AirPlay on macOS)
+//   HOST=0.0.0.0 npm run serve:site         also reachable from other devices on the same network
 // The Gemini key is read from GEMINI_API_KEY, or from functions/.secret.local
 // (a line GEMINI_API_KEY=...; that file is git-ignored). GUIDE_MOCK=1 answers
 // without calling Gemini, to test the interface.
@@ -12,6 +13,7 @@ import { dirname, join, normalize, extname } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const port = Number(process.env.PORT) || 5050;
+const host = process.env.HOST || '127.0.0.1';
 
 function readKey() {
   if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY;
@@ -65,7 +67,7 @@ createServer(async (req, res) => {
   else if (!existsSync(file) && existsSync(file + '.html')) file += '.html';
   if (!existsSync(file)) return send(res, 404, readFileSync(join(dist, '404.html')), TYPES['.html']);
   send(res, 200, readFileSync(file), TYPES[extname(file)] || 'application/octet-stream');
-}).listen(port, '127.0.0.1', () => console.log(`Site on http://127.0.0.1:${port}/ (guide: ${mock ? 'mock' : apiKey ? MODEL_NAME() : 'no key'})`));
+}).listen(port, host, () => console.log(`Site on http://${host === '0.0.0.0' ? '<this computer’s IP>' : host}:${port}/ (guide: ${mock ? 'mock' : apiKey ? MODEL_NAME() : 'no key'})`));
 
 function MODEL_NAME() {
   return process.env.GEMINI_MODEL || 'gemini-3.8-flash';

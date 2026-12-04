@@ -28,5 +28,7 @@ const buildGame = (dir, base, outDir) => {
 
 rmSync(dist, { recursive: true, force: true });
 buildGame(root, '/museum/', join(dist, 'museum'));
+// The guide's server code (functions/) has its own packages; serve:site needs them too.
+if (!existsSync(join(root, 'functions', 'node_modules'))) run(join(root, 'functions'), 'npm', ['ci', '--no-audit', '--no-fund']);
 cpSync(join(root, 'landing'), dist, { recursive: true });
 console.log('\nSite built in dist/: landing at /, museum at /museum/, Musée du Futur at /museum/?salle=futur (and /future/).');
