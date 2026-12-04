@@ -1,6 +1,7 @@
 import { game } from '../content';
 import { useGame } from '../engine/store';
 import type { ControlMode } from '../engine/types';
+import { Terminal } from './Terminal';
 
 const MODES: { id: ControlMode; title: string; lines: string[] }[] = [
   {
@@ -156,6 +157,7 @@ export function InfoPanel() {
   const panel = useGame((s) => s.panel);
   const close = useGame((s) => s.closePanel);
   if (!panel) return null;
+  if (panel.terminal) return <Terminal title={panel.title} subtitle={panel.subtitle} intro={panel.text} onClose={close} />;
   return (
     <div className="absolute inset-0 z-30 flex items-center justify-center bg-ink/60 px-6 backdrop-blur-sm" onClick={close}>
       <div

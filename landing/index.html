@@ -200,6 +200,43 @@ footer span{display:inline-block;padding:6px 14px;border-radius:980px;background
 </main>
 <footer><span>The Forgotten Museum · La Nuit de l'Info 2026</span></footer>
 
+<style>
+/* Museum guide: Gemini Flash through /api/guide (functions/). */
+.guide-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;box-shadow:var(--shadow)}
+.guide{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(72px + env(safe-area-inset-bottom));z-index:30;width:min(390px,calc(100vw - 32px));height:min(560px,calc(100svh - 132px));display:flex;flex-direction:column;border-radius:24px;background:var(--mat);-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px);box-shadow:var(--shadow);overflow:hidden}
+.guide[hidden]{display:none}
+.guide-head{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-bottom:.5px solid var(--sep)}
+.guide-head div{flex:1}
+.guide-head h2{font-size:17px;line-height:1.25;font-weight:600}
+.guide-head p{margin:0;font-size:13px;color:var(--label2)}
+.guide-log{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.4;overscroll-behavior:contain}
+.msg{max-width:86%;padding:9px 13px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-start;background:var(--fill);border-bottom-left-radius:6px}
+.msg.note{align-self:center;max-width:100%;background:none;padding:2px 4px;font-size:13px;color:var(--label2);text-align:center}
+.msg.wait{color:var(--label2)}
+.guide-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+.guide-chips button{min-height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--fill2);color:var(--blue);font-size:15px;font-weight:500;cursor:pointer;text-align:left}
+.guide-form{display:flex;gap:8px;align-items:center;padding:10px;border-top:.5px solid var(--sep)}
+.guide-form input{flex:1;min-height:44px;border-radius:22px;border:0;background:var(--fill);padding:0 16px;font:inherit;font-size:16px;color:var(--label)}
+.guide-form input::placeholder{color:var(--label2)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<button class="btn fill guide-fab" id="guide-open" type="button" aria-expanded="false" aria-controls="guide" lang="fr"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H9l-4 3v-3H4A1.5 1.5 0 0 1 2.5 13V6A1.5 1.5 0 0 1 4 4.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Demander au musée</button>
+<section class="guide" id="guide" role="dialog" aria-labelledby="guide-title" lang="fr" hidden>
+  <div class="guide-head">
+    <div><h2 id="guide-title">Demander au musée</h2><p>Le guide des musées d’hier et de demain, propulsé par Gemini.</p></div>
+    <button class="btn gray round" id="guide-close" type="button" aria-label="Fermer le guide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="guide-log" id="guide-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation avec le guide"></div>
+  <div class="guide-chips" id="guide-chips"></div>
+  <form class="guide-form" id="guide-form">
+    <label class="sr-only" for="guide-input">Votre question</label>
+    <input id="guide-input" type="text" maxlength="500" autocomplete="off" placeholder="Une invention, une salle, une question…">
+    <button class="btn fill round" type="submit" aria-label="Envoyer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m0 0-5 5m5-5 5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </form>
+</section>
+
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -449,6 +486,27 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=redu
   if(!dragging&&!reduce){rotY+=vel;vel*=.94;rotY+=dt*.25}pivot.rotation.set(rotX,rotY,0);if(cur&&cur.tick)cur.tick(reduce?2:(now-t0)/1000);R1.render(S1,C1)}
  requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVO()});
+
+/* ---------- MUSEUM GUIDE (Gemini Flash via /api/guide, see functions/) ---------- */
+{
+ const box=$('#guide'),openBtn=$('#guide-open'),log=$('#guide-log'),form=$('#guide-form'),input=$('#guide-input'),chips=$('#guide-chips');
+ const history=[];let busy=false;
+ const add=(cls,text)=>{const p=document.createElement('p');p.className='msg '+cls;p.textContent=text;log.append(p);log.scrollTop=log.scrollHeight;return p};
+ const setChips=()=>{chips.innerHTML='';if(history.length)return;['De quoi parle ce musée ?',`Parlez-moi de : ${ITEMS[idx].name}`,'Que trouve-t-on au Musée du Futur ?'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);chips.append(b)})};
+ const open=on=>{box.hidden=!on;openBtn.setAttribute('aria-expanded',on);if(on){if(!log.children.length)add('note','Posez vos questions sur les inventions de 2006 à 2046, ou sur la façon de jouer.');setChips();input.focus()}else openBtn.focus()};
+ openBtn.onclick=()=>open(box.hidden);$('#guide-close').onclick=()=>open(false);
+ box.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();open(false)}});
+ async function ask(q){q=q.trim();if(!q||busy)return;busy=true;chips.innerHTML='';input.value='';
+  history.push({role:'user',text:q});add('me',q);const wait=add('ai wait','Le guide réfléchit…');log.setAttribute('aria-busy','true');
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),30000);
+  try{const r=await fetch('/api/guide',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
+    body:JSON.stringify({context:'landing',exhibit:ITEMS[idx].name,messages:history.slice(-12)})});
+   const data=await r.json().catch(()=>({}));if(!r.ok||!data.text)throw new Error(data.error||'Le guide est indisponible pour le moment.');
+   wait.remove();add('ai',data.text);history.push({role:'model',text:data.text})}
+  catch(err){wait.remove();history.pop();add('note',err.name==='AbortError'?'Le guide a mis trop de temps à répondre. Réessayez.':err instanceof TypeError?'Le guide est injoignable. Vérifiez votre connexion.':err.message)}
+  finally{clearTimeout(timer);log.removeAttribute('aria-busy');busy=false;input.focus()}}
+ form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
+}
 requestAnimationFrame(frame);
 window.__site={ITEMS,show};
 }

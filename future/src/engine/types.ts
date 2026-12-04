@@ -33,6 +33,8 @@ export interface PanelDef {
   text: string;
   /** Optional image path, relative to /public. */
   image?: string;
+  /** Opens the museum's Gemini terminal (ui/Terminal.tsx) instead of a text panel. */
+  terminal?: boolean;
 }
 
 /* ---------- Shapes ---------- */

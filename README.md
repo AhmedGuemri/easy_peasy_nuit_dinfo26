@@ -59,7 +59,27 @@ npm run build:site   # type check and build both games (museum with base /museum
 
 `dist/` is what Firebase Hosting serves: `/` is the landing page, `/museum/` the museum game, `/future/` the Musée du Futur. The landing page links to `museum/index.html` and `future/index.html`. `npm run dev` and `npm run build` still work on the museum game alone, exactly as before; for the future game, run them inside `future/`.
 
-Deploy: put the Firebase project ID in `.firebaserc` (or run `firebase use --add`), then `npm run build:site && firebase deploy --only hosting`.
+Deploy: put the Firebase project ID in `.firebaserc` (or run `firebase use --add`), then `npm run build:site && firebase deploy`.
+
+### Museum guide (Gemini Flash)
+
+*Demander au musée* on the landing page and the *Terminal du musée* in the east wall of the Musée du Futur (between 2029 and 2040) are a chat with Gemini (`gemini-3.8-flash`, or `GEMINI_MODEL`). Both call `/api/guide`, a Firebase Cloud Function in `functions/`, so the API key never reaches the browser. What the guide knows (both museums, the 15 inventions, the future room's quest) and how it answers (in French by default, short, on topic) is in `functions/knowledge.js`: update it when exhibits change.
+
+```bash
+cd functions && npm install && cd ..
+firebase functions:secrets:set GEMINI_API_KEY   # key from https://aistudio.google.com/apikey
+npm run build:site && firebase deploy           # hosting + the guide function (needs the Blaze plan)
+```
+
+Test locally against the built site, with the same code as the function:
+
+```bash
+echo "GEMINI_API_KEY=your-key" > functions/.secret.local   # git-ignored
+npm run serve:site                                          # http://127.0.0.1:5000
+GUIDE_MOCK=1 npm run serve:site                             # no key: canned answers, to test the interface
+```
+
+Under `npm run dev` (either game alone) there is no `/api`, and the terminal says it is offline.
 
 ## Features
 

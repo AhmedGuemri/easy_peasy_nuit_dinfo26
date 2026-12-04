@@ -82,6 +82,9 @@ export function Player({ room }: { room: RoomDef }) {
 
     const onKeyDown = (e: KeyboardEvent) => {
       const s = useGame.getState();
+      // Typing in a text field (the terminal) must not walk, interact or inspect; Esc still closes.
+      const t = e.target as HTMLElement | null;
+      if (e.code !== 'Escape' && t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
       if (e.code === 'Escape') {
         if (s.inspecting) s.closeInspect();
         else if (s.panel) s.closePanel();

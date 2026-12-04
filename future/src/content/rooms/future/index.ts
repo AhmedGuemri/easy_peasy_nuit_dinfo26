@@ -264,6 +264,38 @@ const gallery: ObjectDef[] = [
     ...INVENTIONS.pain,
   }),
 
+  // The museum's terminal: a computer in the east wall, between 2029 and 2040. Talks through Gemini (ui/Terminal.tsx).
+  {
+    id: 'futur_terminal',
+    name: 'Terminal du musée',
+    position: [8.92, 1.75, -15.2],
+    rotation: [0, -Math.PI / 2, 0],
+    shape: {
+      kind: 'screen',
+      size: [1.7, 1.15],
+      accent: TEAL,
+      header: 'Terminal · Assistant du musée',
+      year: '> _',
+      title: 'Posez votre question',
+      text: 'Inventions de 2006 à 2046, salles, quête : le musée vous répond.',
+    },
+    interact: {
+      label: 'Utiliser le terminal',
+      actions: [
+        {
+          type: 'showPanel',
+          panel: {
+            title: 'Terminal du musée',
+            subtitle: 'Assistant · Gemini Flash',
+            text: 'Bonjour. Je connais ce musée, ses inventions de 2006 à 2046 et la salle de soins. Que voulez-vous savoir ?',
+            terminal: true,
+          },
+        },
+      ],
+    },
+    inspect: { description: 'Un terminal encastré dans le mur. L’écran clignote doucement, comme s’il attendait une question.' },
+  },
+
   // 2040 · Exercise in a pill, at the far end.
   {
     id: 'futur_pilule',
