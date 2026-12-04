@@ -75,7 +75,7 @@ Test locally against the built site, with the same code as the function:
 
 ```bash
 echo "GEMINI_API_KEY=your-key" > functions/.secret.local   # git-ignored
-npm run serve:site                                          # http://127.0.0.1:5000
+npm run serve:site                                          # http://127.0.0.1:5050
 GUIDE_MOCK=1 npm run serve:site                             # no key: canned answers, to test the interface
 ```
 
