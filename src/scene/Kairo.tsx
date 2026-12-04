@@ -89,7 +89,7 @@ export function Kairo({ room }: { room: RoomDef }) {
     target: new THREE.Vector3(),
     baseY: KAIRO_FOLLOW_Y,
     snap: true,
-    colliders: null as { flags: unknown; boxes: Box[] } | null,
+    colliders: null as { room: RoomDef; flags: unknown; boxes: Box[] } | null,
     blinkIn: 3,
     // Speech bubble, on screen
     bubbleEl: null as HTMLElement | null,
@@ -112,7 +112,7 @@ export function Kairo({ room }: { room: RoomDef }) {
     const k = state.current;
     const s = useGame.getState();
 
-    if (k.colliders?.flags !== s.flags) k.colliders = { flags: s.flags, boxes: roomColliders(room, s) };
+    if (k.colliders?.flags !== s.flags || k.colliders.room !== room) k.colliders = { room, flags: s.flags, boxes: roomColliders(room, s) };
     const boxes = k.colliders.boxes;
 
     /* ----- Where to be ----- */

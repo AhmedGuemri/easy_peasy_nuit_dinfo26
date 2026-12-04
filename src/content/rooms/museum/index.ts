@@ -2,7 +2,7 @@ import type { LightDef, ObjectDef, RoomDef } from '../../../engine/types';
 import { armillarySphere, bench, interrogationDesk } from '../../prefabs';
 import { communication } from './communication';
 import { knowledge } from './knowledge';
-import { medicine } from './medicine';
+import { FUTURE_DOOR_ENTRY, medicine } from './medicine';
 import { HALL_HEIGHT } from './section';
 import { space } from './space';
 
@@ -79,6 +79,10 @@ export const museum: RoomDef = {
     ...sections.map((s) => s.area),
   ],
   spawn: { position: [0, 5.2], yaw: 0 },
+  entries: {
+    // Back from the Musée du Futur, in front of its door at the end of the Médecine wing.
+    from_future: FUTURE_DOOR_ENTRY,
+  },
   lights: [
     // Low base light: the spotlights do the work, so there is contrast between lit and unlit.
     { kind: 'ambient', intensity: 0.25 },

@@ -4,6 +4,9 @@ const FAMILIES = {
   serif: "'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif",
   sans: "'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
   chalk: "'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive",
+  /** Squared, technical look (Bahnschrift ships with Windows 10/11). */
+  tech: "'Bahnschrift', 'DIN Alternate', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
+  mono: "'Cascadia Mono', 'Consolas', 'SF Mono', Menlo, monospace",
 };
 
 export interface TextLine {
@@ -31,6 +34,8 @@ export interface TextCard {
   valign?: 'top' | 'middle';
   /** Light offset under the text, so it reads as cut into metal. */
   engraved?: boolean;
+  /** Faint horizontal lines over everything, like a screen (a CSS colour, e.g. 'rgba(120,200,255,0.06)'). */
+  scanlines?: string;
 }
 
 const fontOf = (l: TextLine) => `${l.style ?? 'normal'} ${l.weight ?? 400} ${l.size}px ${FAMILIES[l.family ?? 'serif']}`;
@@ -95,6 +100,11 @@ export function makeTextTexture(card: TextCard): THREE.CanvasTexture {
     ctx.fillStyle = r.line.color ?? '#1d1a16';
     ctx.fillText(r.text, x, y);
     y += rowHeight(r);
+  }
+
+  if (card.scanlines) {
+    ctx.fillStyle = card.scanlines;
+    for (let row = 0; row < h; row += 4) ctx.fillRect(0, row, w, 1);
   }
 
   const texture = new THREE.CanvasTexture(canvas);

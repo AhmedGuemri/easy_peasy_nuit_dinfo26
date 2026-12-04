@@ -49,7 +49,7 @@ export function Player({ room }: { room: RoomDef }) {
   const activeTriggers = useRef(new Set<string>());
   const saveClock = useRef(0);
   const lastUnlock = useRef(0);
-  const colliders = useRef<{ flags: unknown; boxes: Box[] } | null>(null);
+  const colliders = useRef<{ room: RoomDef; flags: unknown; boxes: Box[] } | null>(null);
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
   const ndc = useMemo(() => new THREE.Vector2(), []);
 
@@ -57,6 +57,11 @@ export function Player({ room }: { room: RoomDef }) {
     activeTriggers.current.clear();
     keys.current.clear();
   }, [epoch]);
+
+  // Arriving in another room: its trigger zones start fresh (you may spawn inside one).
+  useEffect(() => {
+    activeTriggers.current.clear();
+  }, [room]);
 
   /** What is under the given screen point (in normalised device coordinates)? */
   const pick = (x: number, y: number, withFloor: boolean): Pick | null => {
@@ -207,10 +212,12 @@ export function Player({ room }: { room: RoomDef }) {
   useFrame((_, rawDelta) => {
     const dt = Math.min(rawDelta, 0.05);
     const s = useGame.getState();
+    // Just moved to another room: wait for React to hand us the new room before moving or firing triggers.
+    if (room.id !== s.roomId) return;
     const acting = canAct();
 
-    if (colliders.current?.flags !== s.flags) {
-      colliders.current = { flags: s.flags, boxes: roomColliders(room, s) };
+    if (colliders.current?.flags !== s.flags || colliders.current.room !== room) {
+      colliders.current = { room, flags: s.flags, boxes: roomColliders(room, s) };
     }
     const boxes = colliders.current.boxes;
 

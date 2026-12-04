@@ -39,6 +39,50 @@ npm run build      # type check + production build in dist/
 npm run preview    # serve the production build
 ```
 
+## The website (landing page + museum + future portal)
+
+The repo also holds the public website around the game. Each part keeps its own code and can be worked on separately:
+
+```
+landing/
+  index.html          landing page: WebGL ocean, two portals, the 12 inventions in 3D (plain HTML, Three.js from a CDN)
+  404.html
+  future/index.html   redirect to /museum/?salle=futur (keeps the landing page's portal URL)
+(repo root)           the museum game; it becomes /museum/ on the website. The Musée du Futur (2026 to 2046)
+                      is one of its rooms (src/content/rooms/future/), behind the glowing door at the end
+                      of the Médecine wing
+scripts/build-site.mjs
+firebase.json, .firebaserc
+```
+
+```bash
+npm run build:site   # type check and build the game with base /museum/, then copy landing/ into dist/
+```
+
+`dist/` is what Firebase Hosting serves: `/` is the landing page, `/museum/` the game. The landing page links to `museum/index.html` and `future/index.html`; the second redirects to `/museum/?salle=futur`. A new game normally starts in the atrium; `?salle=<room id>` starts it in another room. `npm run dev` and `npm run build` work on the game alone, exactly as before (open `http://localhost:5173/?salle=futur` to start in the Musée du Futur).
+
+Deploy: put the Firebase project ID in `.firebaserc` (or run `firebase use --add`), then `npm run build:site && firebase deploy`.
+
+### Museum guide (Gemini Flash)
+
+*Demander au musée* on the landing page and the *Terminal du musée* in the east wall of the Musée du Futur (between 2029 and 2040) are a chat with Gemini (`gemini-3.8-flash`, or `GEMINI_MODEL`). Both call `/api/guide`, a Firebase Cloud Function in `functions/`, so the API key never reaches the browser. What the guide knows (both museums, the 15 inventions, the future room's quest) and how it answers (in French by default, short, on topic) is in `functions/knowledge.js`: update it when exhibits change.
+
+```bash
+cd functions && npm install && cd ..
+firebase functions:secrets:set GEMINI_API_KEY   # key from https://aistudio.google.com/apikey
+npm run build:site && firebase deploy           # hosting + the guide function (needs the Blaze plan)
+```
+
+Test locally against the built site, with the same code as the function:
+
+```bash
+echo "GEMINI_API_KEY=your-key" > functions/.secret.local   # git-ignored
+npm run serve:site                                          # http://127.0.0.1:5050
+GUIDE_MOCK=1 npm run serve:site                             # no key: canned answers, to test the interface
+```
+
+Under `npm run dev` (either game alone) there is no `/api`, and the terminal says it is offline.
+
 ## Features
 
 | Area | What it does |

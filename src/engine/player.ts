@@ -11,11 +11,13 @@ export interface Pose {
 /** Live player pose. Mutated every frame, so it lives outside React state. */
 export const player: Pose = { x: 0, z: 0, yaw: 0, pitch: 0 };
 
-export function placeAtSpawn(roomId: string) {
-  const { spawn } = getRoom(roomId);
-  player.x = spawn.position[0];
-  player.z = spawn.position[1];
-  player.yaw = spawn.yaw;
+/** Puts the player at one of the room's named entries, or at its spawn point. */
+export function placeAtSpawn(roomId: string, entry?: string) {
+  const room = getRoom(roomId);
+  const spot = (entry && room.entries?.[entry]) || room.spawn;
+  player.x = spot.position[0];
+  player.z = spot.position[1];
+  player.yaw = spot.yaw;
   player.pitch = 0;
 }
 

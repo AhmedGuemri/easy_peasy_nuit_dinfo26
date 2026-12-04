@@ -1,4 +1,5 @@
 import type { ObjectDef, RoomDef } from '../engine/types';
+import { future } from './rooms/future';
 import { museum } from './rooms/museum';
 
 export { narrationLines } from './narration';
@@ -13,9 +14,15 @@ export const game = {
 /** Register every room here. */
 export const rooms: Record<string, RoomDef> = {
   [museum.id]: museum,
+  [future.id]: future,
 };
 
-export const startRoomId = museum.id;
+/**
+ * Where a new game starts: the museum's atrium, or the room named by `?salle=` in the address
+ * (the landing page's Musée du Futur portal opens `?salle=futur`).
+ */
+const requested = new URLSearchParams(window.location.search).get('salle');
+export const startRoomId = requested && rooms[requested] ? requested : museum.id;
 
 export function getRoom(id: string): RoomDef {
   return rooms[id] ?? rooms[startRoomId];
